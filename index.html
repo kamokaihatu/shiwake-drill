@@ -146,7 +146,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1p
   </div>
   <div id="bkMsg" style="margin-top:6px;color:var(--sub)"></div>
 </div>
-<p class="note">記録はこの端末のブラウザにだけ保存されます。解説が教科書と違うときは教科書を優先してください。</p>
+<p class="note"><span id="saveNote">記録の保存先を確認しています…</span> 解説が教科書と違うときは教科書を優先してください。</p>
 
 </div>
 <script>
@@ -368,7 +368,56 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 let S={turn:0,items:{},log:[],range:"all",mode:"build"};
 try{const raw=localStorage.getItem(KEY);if(raw){const v=JSON.parse(raw);if(v&&v.items)S=Object.assign(S,v)}}catch(e){}
 if(!S.mode)S.mode="build";
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// 記録の保存：この端末のブラウザ（すぐ使える控え）＋ Claudeのアカウント（サインイン中のみ・端末をまたいで残る）
+let cloud=null,cloudReady=false,cloudTimer=null,cloudBusy=false,cloudDirty=false,cloudWarned=false;
+const NOTE_CLOUD="記録はClaudeのアカウントに保存しています（サインインしていれば、どの端末でも同じ記録が出ます）。";
+const NOTE_LOCAL="サインインしていないため、記録はこの端末のブラウザにだけ保存されます。消えることがあるので、ときどき「記録のバックアップ」をしておいてください。";
+const NOTE_WAIT="記録の保存先につながるのを待っています。つながるまでは、この端末のブラウザに保存します。";
+const NOTE_FAIL="アカウントへの保存ができなかったため、この端末のブラウザに保存しています。";
+function setNote(t){const n=document.getElementById("saveNote");if(n)n.textContent=t}
+function packS(){let txt=JSON.stringify(S);while(txt.length>200000&&S.log.length>300){S.log=S.log.slice(-Math.floor(S.log.length*0.8));txt=JSON.stringify(S)}return {v:1,turn:S.turn,n:S.log.length,s:txt}}
+async function flush(){
+  if(!cloud||!cloudReady||cloudBusy||!cloudDirty)return;
+  cloudBusy=true;cloudDirty=false;
+  try{await cloud.set(packS());if(cloudWarned){cloudWarned=false;setNote(NOTE_CLOUD)}}
+  catch(e){const code=e&&e.code;
+    if(code==="unavailable"||code==="resource_exhausted"){cloudDirty=true}
+    else{cloudReady=false}
+    cloudWarned=true;setNote(NOTE_FAIL)}
+  finally{cloudBusy=false;if(cloudDirty&&cloudReady){clearTimeout(cloudTimer);cloudTimer=setTimeout(flush,3000)}}
+}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};if(cloudReady){cloudDirty=true;clearTimeout(cloudTimer);cloudTimer=setTimeout(flush,800)}};
+function adopt(raw){try{const v=JSON.parse(raw);if(!v||!v.items||!Array.isArray(v.log))return false;S=Object.assign({turn:0,items:{},log:[],range:"all",mode:"build"},v);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};return true}catch(e){return false}}
+async function initCloud(){
+  let db=null,u=null;
+  try{if(!window.claude||typeof window.claude.use!=="function"){setNote("記録はこの端末のブラウザにだけ保存されます。ときどき「記録のバックアップ」をしておいてください。");return}
+    [db,u]=await Promise.all([window.claude.use("db"),window.claude.use("user")])}catch(e){}
+  let uid=null;try{uid=u?await u.id():null}catch(e){}
+  if(!db||!uid){setNote(NOTE_LOCAL);return}
+  try{cloud=db.doc("data/users/"+uid+"/drill")}catch(e){setNote(NOTE_LOCAL);return}
+  setNote(NOTE_WAIT);
+  let first=true;
+  const timer=setTimeout(()=>{if(first)setNote(NOTE_WAIT)},10000);
+  cloud.onSnapshot(snap=>{
+    if(snap.metadata&&snap.metadata.fromCache)return;
+    const d=snap.exists?snap.data():null;
+    const rt=d&&typeof d.turn==="number"?d.turn:-1;
+    if(first){
+      first=false;clearTimeout(timer);
+      if(d&&typeof d.s==="string"&&rt>=S.turn){
+        if(rt>S.turn&&adopt(d.s)){fillRange();stats();next()}
+        cloudReady=true;
+      }else{
+        cloudReady=true;
+        if(S.turn>0){cloudDirty=true;flush()}
+      }
+      setNote(NOTE_CLOUD);
+      return;
+    }
+    if(snap.metadata&&snap.metadata.hasPendingWrites)return;
+    if(d&&typeof d.s==="string"&&rt>S.turn&&adopt(d.s)){stats()}
+  },err=>{clearTimeout(timer);cloudReady=false;setNote(first?NOTE_LOCAL:NOTE_FAIL)});
+}
 let cur=null,order=[],pick=null,bs=null;
 
 function src(){return S.mode==="build"?J:S.mode==="group"?K:Q}
@@ -516,9 +565,10 @@ let armed=false;
 $("#danger").addEventListener("click",()=>{
   const b=$("#danger");
   if(!armed){armed=true;b.classList.add("arm");b.textContent="もう一度押すと記録を消します";setTimeout(()=>{armed=false;b.classList.remove("arm");b.textContent="記録を消す"},4000);return}
-  S={turn:0,items:{},log:[],range:S.range,mode:S.mode};save();armed=false;b.classList.remove("arm");b.textContent="記録を消す";$("#exp").hidden=true;$("#sum").hidden=true;stats();next();
+  S={turn:(S.turn||0)+1,items:{},log:[],range:S.range,mode:S.mode};save();armed=false;b.classList.remove("arm");b.textContent="記録を消す";$("#exp").hidden=true;$("#sum").hidden=true;stats();next();
 });
 fillRange();stats();next();
+initCloud();
 }
 </script>
 </body>
