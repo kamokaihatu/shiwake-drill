@@ -42,6 +42,9 @@ select{min-height:36px!important;padding:4px 6px!important;font-size:14px!import
 .mode button{white-space:nowrap;padding:0 6px}
 .hint{margin-top:6px;color:var(--ok);font-weight:700;font-size:14px}
 .hint[hidden]{display:none}
+.h3line{margin-top:8px;font-size:15px;font-weight:700;color:var(--ok);min-height:1.5em}
+.h3line[hidden]{display:none}
+.chip.h3on{border-style:solid;border-color:var(--ok);color:var(--ok);background:var(--sel)}
 .conf{margin-top:8px!important}.conf .lb{margin-bottom:4px!important;font-size:12px!important}.conf button{min-height:42px!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -351,6 +354,8 @@ const GM={"資産":"持っているもの・後でもらえるお金。増えた
 const GX={"備品減価償却累計額":"資産のマイナス。備品の値打ちが減った分の合計で、増えたら右。負債ではありません。","建物減価償却累計額":"資産のマイナス。建物の値打ちが減った分の合計で、増えたら右。","貸倒引当金":"資産のマイナス。完成工事未収入金などが回収できないかもしれない分の見積もりで、増えたら右。","現金過不足":"一時的な置き場。帳簿と実際の現金のズレを、原因が分かるまで置いておく科目。決算までに別の科目へ移します。"};
 const K=[...GK.map(([a,g])=>({id:"g:"+a,t:g,q:a,o:GN,a:GN.indexOf(g),e:a+"は"+g+"。"+g+"は"+GM[g]+"。"+((a==="仮払金"||a==="仮受金")?"一時的な科目ですが、例外ではなく"+g+"として扱います。":"")})),...Object.entries(GX).map(([a,e])=>({id:"g:"+a,t:"例外",q:a,o:GN,a:5,e:a+"は例外。"+e}))];
 const ALL=[...Q,...J,...K];
+const GMAP=Object.fromEntries(GK);
+const grpOf=a=>GMAP[a]||(GX[a]||/累計額$|^貸倒引当金$/.test(a)?"例外":"？");
 const ACC=["現金","現金過不足","普通預金","当座預金","受取手形","完成工事未収入金","売掛金","未収入金","立替金","仮払金","前払金","貸付金","未収利息","前払保険料","前払利息","前払家賃","未成工事支出金","備品","土地","備品減価償却累計額","貸倒引当金","支払手形","工事未払金","買掛金","未払金","未成工事受入金","前受金","預り金","仮受金","借入金","未払利息","未払保険料","前受家賃","資本金","完成工事高","売上","受取利息","受取家賃","完成工事原価","材料費","労務費","外注費","仕入","給料","支払家賃","保険料","通信費","旅費交通費","租税公課","消耗品費","支払利息","支払手数料","減価償却費","貸倒引当金繰入額","雑損失"];
 const CONF=["自信あり","たぶん","全然わからない"];
 const IV=[2,4,9,20,45];
@@ -425,7 +430,7 @@ function renderBuild(){
   if(dm.length)amts.push({k:"m",v:(cur.xa&&cur.xa.length&&dm.includes(cur.xa[0]))?cur.xa[0]:dm[Math.floor(Math.random()*Math.min(dm.length,3))],d:true});
   const ord=a=>{const i=ACC.indexOf(a.v);return i<0?999:i};
   const pool=[...accs.sort((a,b)=>ord(a)-ord(b)),...amts.sort((a,b)=>a.v-b.v)];
-  $("#card").innerHTML='<div class="meta">'+esc(cur.t)+'</div><p class="q">'+esc(cur.q)+'</p><div class="ansline" id="al"></div><div class="chips">'+pool.map(p=>'<button class="chip"'+(p.d?' data-dummy="1"':'')+' data-k="'+p.k+'" data-v="'+esc(p.v)+'">'+(p.k==="m"?fmt(p.v):esc(p.v))+'</button>').join('')+'<button class="chip sw" data-k="/">／</button><button class="chip clr" id="clr">全消し</button><button class="chip clr" id="hint">ヒント1</button><button class="chip clr" id="hint2">ヒント2</button></div><div class="hint" id="hintTx" hidden>左は'+cur.L.length+'行、右は'+cur.R.length+'行</div>'+confHTML();
+  $("#card").innerHTML='<div class="meta">'+esc(cur.t)+'</div><p class="q">'+esc(cur.q)+'</p><div class="ansline" id="al"></div><div class="chips">'+pool.map(p=>'<button class="chip"'+(p.d?' data-dummy="1"':'')+' data-k="'+p.k+'" data-v="'+esc(p.v)+'">'+(p.k==="m"?fmt(p.v):esc(p.v))+'</button>').join('')+'<button class="chip sw" data-k="/">／</button><button class="chip clr" id="clr">全消し</button><button class="chip clr" id="hint">ヒント1</button><button class="chip clr" id="hint2">ヒント2</button><button class="chip clr'+(S.h3?' h3on':'')+'" id="hint3" aria-pressed="'+(S.h3?'true':'false')+'">ヒント3</button></div><div class="h3line" id="h3"></div><div class="hint" id="hintTx" hidden>左は'+cur.L.length+'行、右は'+cur.R.length+'行</div>'+confHTML();
   drawSlots();
 }
 function parseT(){
@@ -441,6 +446,8 @@ function parseT(){
 }
 function drawSlots(){
   $("#al").innerHTML=bs.t.length?bs.t.map((x,i)=>'<button class="tok'+(x.k==="/"?' sl2':'')+'" data-i="'+i+'">'+(x.k==="m"?fmt(x.v):x.k==="/"?'／':esc(x.v))+'</button>').join(''):'<span class="ph">科目→金額の順に押す。左が終わったら「／」</span>';
+  const h3=$("#h3");
+  if(h3){if(S.h3){h3.hidden=false;h3.textContent=bs.t.length?bs.t.map(x=>x.k==="m"?fmt(x.v):x.k==="/"?"／":grpOf(x.v)).join(" "):"（選んだ順に分類が出ます）"}else h3.hidden=true}
   $("#conf").classList.toggle("on",parseT().full);
 }
 $("#card").addEventListener("click",e=>{
@@ -449,6 +456,7 @@ $("#card").addEventListener("click",e=>{
   if(c){if(isB){if(parseT().full)answer(+c.dataset.c)}else if(pick!==null)answer(+c.dataset.c);return}
   if(isB){
     if(e.target.closest("#hint")){$("#hintTx").hidden=false;return}
+    if(e.target.closest("#hint3")){S.h3=!S.h3;save();const b=$("#hint3");b.classList.toggle("h3on",S.h3);b.setAttribute("aria-pressed",S.h3?"true":"false");drawSlots();return}
     if(e.target.closest("#hint2")){for(const d of document.querySelectorAll("[data-dummy]"))d.remove();e.target.closest("#hint2").disabled=true;return}
     if(e.target.closest("#clr")){bs.t=[];drawSlots();return}
     const tk=e.target.closest(".tok");
