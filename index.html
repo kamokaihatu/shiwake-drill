@@ -34,6 +34,9 @@ select{min-height:36px!important;padding:4px 6px!important;font-size:14px!import
 #chint{grid-column:span 3}
 .exb{margin-top:8px;padding:6px 12px;min-height:36px;font-size:14px;border:1px dashed var(--line);border-radius:10px;background:transparent;color:var(--sub)}
 .exv{margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--sel);font-size:14px;line-height:1.6}
+.how{margin-top:6px;font-size:14px;line-height:1.6}
+.how .hd2{font-weight:700}
+.how ol{margin:4px 0 0;padding-left:1.4em}
 .ansline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:44px;padding:6px;border:1px dashed var(--line);border-radius:10px;margin-bottom:8px}
 .tok{min-height:34px;padding:2px 10px;border:1px solid var(--ok);border-radius:8px;background:var(--sel);font-weight:700;font-size:15px}
 .tok.sl2{border-color:var(--red);color:var(--red);background:transparent}
@@ -617,10 +620,42 @@ $("#card").addEventListener("click",e=>{
 });
 const sideKey=a=>a.map(r=>(r.a!==undefined?r.a:r[0])+"|"+(r.m!==undefined?r.m:r[1])).sort().join(",");
 const entryText=(L,R)=>L.map(r=>r[0]+" "+fmt(r[1])).join("・")+" ／ "+R.map(r=>r[0]+" "+fmt(r[1])).join("・");
+function lineWhy(a,side,m){
+  const g=grpOf(a),amt=m!=null?" "+fmt(m):"";
+  if(a==="現金過不足")return a+amt+"：原因が分かるまでの一時的な置き場 → "+(side==="L"?"左":"右");
+  if(g==="例外")return a+amt+"：資産のマイナス。"+(side==="R"?"増えたので右":"減ったので左");
+  if(g==="？")return a+amt+" → "+(side==="L"?"左":"右");
+  const leftUp=g==="資産"||g==="費用";
+  const up=side==="L"?leftUp:!leftUp;
+  return a+amt+"："+g+"が"+(up?"増えた":"減った")+" → "+(side==="L"?"左":"右");
+}
+function howTo(mine){
+  let L=null,R=null;
+  if(cur.L){L=cur.L;R=cur.R}
+  else if(cur.o&&!cur.id.startsWith("g:")){const t=cur.o[cur.a];if(t.includes("／")){const sp=x=>x.split("・").map(y=>[y.replace(/[0-9,，]+/g,"").trim(),null]);[L,R]=t.split("／").map(sp);if(![...L,...R].every(r=>GMAP[r[0]]||GX[r[0]]))L=R=null}}
+  let h="";
+  if(cur.ans!==undefined)h='<li>式：'+esc(cur.f)+'</li><li>式に問題の数字を当てはめて計算する（下の説明）。</li>';
+  else if(L){
+    h='<li>取引で動いた科目を見つけて、それぞれ増えたか減ったかを考える。</li>'+L.map(r=>'<li>'+esc(lineWhy(r[0],"L",r[1]))+'</li>').join('')+R.map(r=>'<li>'+esc(lineWhy(r[0],"R",r[1]))+'</li>').join('');
+    if(cur.L)h+='<li>左の合計と右の合計がどちらも'+fmt(L.reduce((t,r)=>t+r[1],0))+'で一致する。</li>';
+  }
+  if(mine){
+    const key=r=>r[0]+"|"+r[1];
+    const cL=cur.L.map(key),cR=cur.R.map(key),mL=mine.L.map(r=>r.a+"|"+r.m),mR=mine.R.map(r=>r.a+"|"+r.m);
+    const show=k=>{const [a,m]=k.split("|");return a+" "+(m==="null"?"（金額なし）":fmt(+m))};
+    const msg=[];
+    for(const k of mL)if(!cL.includes(k))msg.push(cR.includes(k)?show(k)+" は右に書く":show(k)+" は左には来ない");
+    for(const k of mR)if(!cR.includes(k))msg.push(cL.includes(k)?show(k)+" は左に書く":show(k)+" は右には来ない");
+    for(const k of cL)if(!mL.includes(k)&&!mR.includes(k))msg.push("左に "+show(k)+" が足りない");
+    for(const k of cR)if(!mR.includes(k)&&!mL.includes(k))msg.push("右に "+show(k)+" が足りない");
+    if(msg.length)h+='<li>あなたの答えとの違い：'+esc(msg.join("、"))+'</li>';
+  }
+  return h?'<div class="how"><div class="hd2">解き方</div><ol>'+h+'</ol></div>':'';
+}
 function answer(c){
   let ok,mine="";
   const isB=!!cur.L;
-  if(isB){const P=parseT().sides;ok=sideKey(P.L)===sideKey(cur.L)&&sideKey(P.R)===sideKey(cur.R);mine=entryText(P.L.map(r=>[r.a,r.m]),P.R.map(r=>[r.a,r.m]))}
+  let P=null;if(isB){P=parseT().sides;ok=sideKey(P.L)===sideKey(cur.L)&&sideKey(P.R)===sideKey(cur.R);mine=entryText(P.L.map(r=>[r.a,r.m]),P.R.map(r=>[r.a,r.m]))}
   else if(cur.ans!==undefined){ok=Math.abs(+cs-cur.ans)<1e-9;mine=fmt(+cs)+" "+cur.u}
   else ok=pick===cur.a;
   const it=S.items[cur.id]||{box:0,due:0,n:0,ok:0};
@@ -638,7 +673,7 @@ function answer(c){
     save();
   }
   const ex=$("#exp");ex.hidden=false;ex.className="exp"+(ok?"":" ng");
-  ex.innerHTML='<div class="hd">前の問題：'+(ok?"正解":"不正解")+'（'+CONF[c]+(peek?'・解説を見た':'')+'）</div>'+(ok?'':'<div class="ans">正解は「'+esc(right)+'」</div>'+(mine?'<p>あなたの答え：'+esc(mine)+'</p>':''))+(ok&&(isB||cur.ans!==undefined)?'<div class="ans">'+esc(right)+'</div>':'')+'<p>'+esc(cur.e)+'</p>';
+  ex.innerHTML='<div class="hd">前の問題：'+(ok?"正解":"不正解")+'（'+CONF[c]+(peek?'・解説を見た':'')+'）</div>'+(ok?'':'<div class="ans">正解は「'+esc(right)+'」</div>'+(mine?'<p>あなたの答え：'+esc(mine)+'</p>':'')+howTo(P))+(ok&&(isB||cur.ans!==undefined)?'<div class="ans">'+esc(right)+'</div>':'')+'<p>'+esc(cur.e)+'</p>';
   stats();next();
   try{window.scrollTo(0,0)}catch(e){}
 }
