@@ -32,6 +32,8 @@ select{min-height:36px!important;padding:4px 6px!important;font-size:14px!import
 .kk{min-height:44px;font-size:18px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit}
 .kk.kx{font-size:14px;color:var(--sub);border-style:dashed}
 #chint{grid-column:span 3}
+.exb{margin-top:8px;padding:6px 12px;min-height:36px;font-size:14px;border:1px dashed var(--line);border-radius:10px;background:transparent;color:var(--sub)}
+.exv{margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--sel);font-size:14px;line-height:1.6}
 .ansline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:44px;padding:6px;border:1px dashed var(--line);border-radius:10px;margin-bottom:8px}
 .tok{min-height:34px;padding:2px 10px;border:1px solid var(--ok);border-radius:8px;background:var(--sel);font-weight:700;font-size:15px}
 .tok.sl2{border-color:var(--red);color:var(--red);background:transparent}
@@ -492,7 +494,7 @@ async function initCloud(){
     if(d&&typeof d.s==="string"&&rt>S.turn&&adopt(d.s)){stats()}
   },err=>{clearTimeout(timer);cloudReady=false;setNote(first?NOTE_LOCAL:NOTE_FAIL)});
 }
-let cur=null,order=[],pick=null,bs=null,cs="";
+let cur=null,order=[],pick=null,bs=null,cs="",peek=false;
 
 function src(){return S.mode==="build"?J:S.mode==="group"?K:S.mode==="calc"?C:Q}
 function fillRange(){
@@ -523,9 +525,9 @@ function optHTML(text,i){
   const gc="";
   return '<button class="opt'+(parts.length===2?'':' single')+gc+'" data-i="'+i+'" aria-pressed="false">'+inner+'</button>';
 }
-const confHTML=()=>'<div class="conf" id="conf"><div class="lb">自信は？（押すと答え合わせ）</div><div class="row">'+CONF.map((c,i)=>'<button data-c="'+i+'">'+c+'</button>').join('')+'</div></div>';
+const confHTML=()=>'<button class="exb" id="exb">解説を見る</button><div class="exv" id="exv" hidden></div><div class="conf" id="conf"><div class="lb">自信は？（押すと答え合わせ）</div><div class="row">'+CONF.map((c,i)=>'<button data-c="'+i+'">'+c+'</button>').join('')+'</div></div>';
 function next(){
-  pick=null;bs=null;let note="";
+  pick=null;bs=null;peek=false;let note="";
   const fp=S.forcePick;
   if(S.mode==="build"&&fp&&fp.n>0){
     const cands=Q.filter(x=>x.t===fp.t&&x.id!==(cur&&cur.id));
@@ -588,6 +590,7 @@ function drawSlots(){
   $("#conf").classList.toggle("on",parseT().full);
 }
 $("#card").addEventListener("click",e=>{
+  if(e.target.closest("#exb")){const v=$("#exv");v.hidden=!v.hidden;v.textContent=cur.e;peek=true;return}
   const c=e.target.closest("[data-c]");
   const isB=cur&&cur.L;
   if(cur&&cur.ans!==undefined){
@@ -622,8 +625,9 @@ function answer(c){
   else ok=pick===cur.a;
   const it=S.items[cur.id]||{box:0,due:0,n:0,ok:0};
   S.turn++;it.n++;
-  if(ok){it.ok++;it.box=Math.min(4,c===0?it.box+2:c===1?it.box+1:it.box)}else it.box=0;
-  it.due=S.turn+(ok&&c===2?2:IV[it.box]);
+  const cc=peek?2:c;
+  if(ok){it.ok++;it.box=Math.min(4,cc===0?it.box+2:cc===1?it.box+1:it.box)}else it.box=0;
+  it.due=S.turn+(ok&&cc===2?2:IV[it.box]);
   S.items[cur.id]=it;
   S.log.push({id:cur.id,ok,c,d:today()});if(S.log.length>3000)S.log=S.log.slice(-3000);
   save();
@@ -634,7 +638,7 @@ function answer(c){
     save();
   }
   const ex=$("#exp");ex.hidden=false;ex.className="exp"+(ok?"":" ng");
-  ex.innerHTML='<div class="hd">前の問題：'+(ok?"正解":"不正解")+'（'+CONF[c]+'）</div>'+(ok?'':'<div class="ans">正解は「'+esc(right)+'」</div>'+(mine?'<p>あなたの答え：'+esc(mine)+'</p>':''))+(ok&&(isB||cur.ans!==undefined)?'<div class="ans">'+esc(right)+'</div>':'')+'<p>'+esc(cur.e)+'</p>';
+  ex.innerHTML='<div class="hd">前の問題：'+(ok?"正解":"不正解")+'（'+CONF[c]+(peek?'・解説を見た':'')+'）</div>'+(ok?'':'<div class="ans">正解は「'+esc(right)+'」</div>'+(mine?'<p>あなたの答え：'+esc(mine)+'</p>':''))+(ok&&(isB||cur.ans!==undefined)?'<div class="ans">'+esc(right)+'</div>':'')+'<p>'+esc(cur.e)+'</p>';
   stats();next();
   try{window.scrollTo(0,0)}catch(e){}
 }
