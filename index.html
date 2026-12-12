@@ -70,7 +70,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1p
   <div class="stat">今日 <b id="sToday">0</b> 問中 <b id="sTodayOk">0</b> 正解 ・ 累計 <span id="sAll">0</span> 問</div>
 </header>
 <div class="bar">
-  <div class="mode"><button data-mode="build" aria-pressed="true">組み立て</button><button data-mode="pick" aria-pressed="false">選ぶ</button><button data-mode="group" aria-pressed="false">分類</button><button data-mode="calc" aria-pressed="false">計算</button></div>
+  <div class="mode"><button data-mode="build" aria-pressed="true">組立</button><button data-mode="pick" aria-pressed="false">選択</button><button data-mode="group" aria-pressed="false">分類</button><button data-mode="calc" aria-pressed="false">計算</button></div>
   <select id="range" aria-label="出題の範囲"></select>
 </div>
 
@@ -529,7 +529,7 @@ function next(){
   const fp=S.forcePick;
   if(S.mode==="build"&&fp&&fp.n>0){
     const cands=Q.filter(x=>x.t===fp.t&&x.id!==(cur&&cur.id));
-    if(cands.length){cands.sort((a,b)=>((S.items[a.id]||{box:-1}).box)-((S.items[b.id]||{box:-1}).box)||Math.random()-.5);cur=cands[0];note="（間違いが続いたので、選ぶ形式で確認）"}
+    if(cands.length){cands.sort((a,b)=>((S.items[a.id]||{box:-1}).box)-((S.items[b.id]||{box:-1}).box)||Math.random()-.5);cur=cands[0];note="（間違いが続いたので、選択形式で確認）"}
     else{S.forcePick=null;cur=choose()}
   }else cur=choose();
   const card=$("#card");
