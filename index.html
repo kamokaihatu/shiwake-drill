@@ -35,6 +35,7 @@ select{min-height:36px!important;padding:4px 6px!important;font-size:14px!import
 .exb{margin-top:8px;padding:6px 12px;min-height:36px;font-size:14px;border:1px dashed var(--line);border-radius:10px;background:transparent;color:var(--sub)}
 .exv{margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--sel);font-size:14px;line-height:1.6}
 .how{margin-top:6px;font-size:14px;line-height:1.6}
+.how .hq{margin:2px 0 6px}
 .how .hd2{font-weight:700}
 .how ol{margin:4px 0 0;padding-left:1.4em}
 .ansline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:44px;padding:6px;border:1px dashed var(--line);border-radius:10px;margin-bottom:8px}
@@ -650,7 +651,7 @@ function howTo(mine){
     for(const k of cR)if(!mR.includes(k)&&!mL.includes(k))msg.push("右に "+show(k)+" が足りない");
     if(msg.length)h+='<li>あなたの答えとの違い：'+esc(msg.join("、"))+'</li>';
   }
-  return h?'<div class="how"><div class="hd2">解き方</div><ol>'+h+'</ol></div>':'';
+  return h?'<button class="exb" id="howb">解き方を見る</button><div class="how" id="howv" hidden><div class="hd2">問題</div><p class="hq">'+esc(cur.q)+'</p><div class="hd2">解き方</div><ol>'+h+'</ol></div>':'';
 }
 function answer(c){
   let ok,mine="";
@@ -677,6 +678,7 @@ function answer(c){
   stats();next();
   try{window.scrollTo(0,0)}catch(e){}
 }
+$("#exp").addEventListener("click",e=>{if(e.target.closest("#howb")){const v=$("#howv");v.hidden=!v.hidden;e.target.closest("#howb").textContent=v.hidden?"解き方を見る":"解き方を閉じる"}});
 function stats(){
   const t=S.log.filter(x=>x.d===today());
   $("#sToday").textContent=t.length;$("#sTodayOk").textContent=t.filter(x=>x.ok).length;$("#sAll").textContent=S.log.length;
