@@ -348,6 +348,10 @@ const J=[
 {id:"j54",t:"決算整理",q:"当期に受け取った家賃のうち、40,000円は来期分だった。",L:[["受取家賃",40000]],R:[["前受家賃",40000]],x:["前払家賃"],e:"来期分は受取家賃から外し、前受家賃（負債）に。"},
 {id:"j55",t:"決算整理",q:"決算で、貸倒引当金を20,000円にする。残高が8,000円あるので差額補充法で記帳する。",L:[["貸倒引当金繰入額",12000]],R:[["貸倒引当金",12000]],x:["完成工事未収入金"],xa:[20000,8000],e:"足りない分だけ追加。20,000−8,000＝12,000円。"}
 ];
+const CH={"基本":[1,"第1章"],"現金過不足":[2,"第2章"],"小切手・手形":[2.5,"第2・4章"],"建設業の科目":[3,"第3章"],"前払・前受":[3.1,"第3章"],"返品":[3.2,"第3章"],"買掛・未払":[5,"第5章"],"立替":[5.1,"第5章"],"預り金":[5.2,"第5章"],"仮払・仮受":[5.3,"第5章"],"固定資産":[8,"第8章"],"減価償却":[8.1,"第8章"],"原価の振り替え":[14,"第14〜16章"],"決算整理":[21,"第21章"],"精算表":[21.1,"第21章"],"例外":[21.2,"第21章"]};
+const chOrd=t=>CH[t]?CH[t][0]:99;
+const tl=t=>CH[t]?CH[t][1]+" "+t:t;
+for(const A of [Q,J]){const o=new Map(A.map((x,i)=>[x,i]));A.sort((a,b)=>chOrd(a.t)-chOrd(b.t)||o.get(a)-o.get(b))}
 const GK=[["現金", "資産"], ["普通預金", "資産"], ["当座預金", "資産"], ["受取手形", "資産"], ["完成工事未収入金", "資産"], ["売掛金", "資産"], ["未収入金", "資産"], ["立替金", "資産"], ["仮払金", "資産"], ["前払金", "資産"], ["貸付金", "資産"], ["未収利息", "資産"], ["前払保険料", "資産"], ["前払家賃", "資産"], ["未成工事支出金", "資産"], ["備品", "資産"], ["建物", "資産"], ["車両運搬具", "資産"], ["土地", "資産"], ["支払手形", "負債"], ["工事未払金", "負債"], ["買掛金", "負債"], ["未払金", "負債"], ["未成工事受入金", "負債"], ["前受金", "負債"], ["預り金", "負債"], ["仮受金", "負債"], ["借入金", "負債"], ["未払利息", "負債"], ["未払保険料", "負債"], ["前受家賃", "負債"], ["資本金", "純資産"], ["完成工事高", "収益"], ["売上", "収益"], ["受取利息", "収益"], ["受取家賃", "収益"], ["受取手数料", "収益"], ["完成工事原価", "費用"], ["材料費", "費用"], ["労務費", "費用"], ["外注費", "費用"], ["仕入", "費用"], ["給料", "費用"], ["支払家賃", "費用"], ["水道光熱費", "費用"], ["保険料", "費用"], ["通信費", "費用"], ["旅費交通費", "費用"], ["租税公課", "費用"], ["消耗品費", "費用"], ["支払利息", "費用"], ["支払手数料", "費用"], ["減価償却費", "費用"], ["貸倒引当金繰入額", "費用"], ["雑損失", "費用"]];
 const GN=["資産","負債","純資産","収益","費用","例外"];
 const GM={"資産":"持っているもの・後でもらえるお金。増えたら左","負債":"後で払う・返す義務。増えたら右","純資産":"持ち主が出した元手など、返さなくていいもの。増えたら右","収益":"稼ぎ。増えたら右","費用":"使ってなくなったお金。増えたら左"};
@@ -424,7 +428,7 @@ function src(){return S.mode==="build"?J:S.mode==="group"?K:Q}
 function fillRange(){
   const topics=[...new Set(src().map(x=>x.t))];
   if(!topics.includes(S.range))S.range="all";
-  $("#range").innerHTML='<option value="all">すべての範囲</option>'+topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('');
+  $("#range").innerHTML='<option value="all">すべての範囲</option>'+topics.map(t=>'<option value="'+esc(t)+'">'+esc(S.mode==="group"?t:tl(t))+'</option>').join('');
   $("#range").value=S.range;
   for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",b.dataset.mode===S.mode?"true":"false");
 }
@@ -464,7 +468,7 @@ function next(){
   order=cur.id.startsWith("g:")?cur.o.map((_,i)=>i):shuffle(cur.o.map((_,i)=>i));
   const pair=cur.o.some(s=>s.includes("／"));
   const isG=cur.id.startsWith("g:");
-  card.innerHTML='<div class="meta">'+(isG?'この科目はどのグループ？':esc(cur.t)+esc(note))+'</div><p class="q"'+(isG?' style="font-size:24px;font-weight:700;text-align:center"':'')+'>'+esc(cur.q)+'</p>'+(pair?'<div class="cols"><span>左</span><span></span><span>右</span></div>':'')+(isG?'<div class="gopts">'+[[0,4],[1,2,3],[5]].map(r=>'<div class="opts g">'+r.map(i=>optHTML(cur.o[i],i)).join('')+'</div>').join('')+'</div>':'<div class="opts">'+order.map(i=>optHTML(cur.o[i],i)).join('')+'</div>')+confHTML();
+  card.innerHTML='<div class="meta">'+(isG?'この科目はどのグループ？':esc(tl(cur.t))+esc(note))+'</div><p class="q"'+(isG?' style="font-size:24px;font-weight:700;text-align:center"':'')+'>'+esc(cur.q)+'</p>'+(pair?'<div class="cols"><span>左</span><span></span><span>右</span></div>':'')+(isG?'<div class="gopts">'+[[0,4],[1,2,3],[5]].map(r=>'<div class="opts g">'+r.map(i=>optHTML(cur.o[i],i)).join('')+'</div>').join('')+'</div>':'<div class="opts">'+order.map(i=>optHTML(cur.o[i],i)).join('')+'</div>')+confHTML();
 }
 function renderBuild(){
   bs={t:[]};
@@ -479,7 +483,7 @@ function renderBuild(){
   if(dm.length)amts.push({k:"m",v:(cur.xa&&cur.xa.length&&dm.includes(cur.xa[0]))?cur.xa[0]:dm[Math.floor(Math.random()*Math.min(dm.length,3))],d:true});
   const ord=a=>{const i=ACC.indexOf(a.v);return i<0?999:i};
   const pool=[...accs.sort((a,b)=>ord(a)-ord(b)),...amts.sort((a,b)=>a.v-b.v)];
-  $("#card").innerHTML='<div class="meta">'+esc(cur.t)+'</div><p class="q">'+esc(cur.q)+'</p><div class="ansline" id="al"></div><div class="chips">'+pool.map(p=>'<button class="chip"'+(p.d?' data-dummy="1"':'')+' data-k="'+p.k+'" data-v="'+esc(p.v)+'">'+(p.k==="m"?fmt(p.v):esc(p.v))+'</button>').join('')+'<button class="chip sw" data-k="/">／</button><button class="chip clr" id="clr">全消し</button><button class="chip clr" id="hint">ヒント1</button><button class="chip clr" id="hint2">ヒント2</button><button class="chip clr'+(S.h3?' h3on':'')+'" id="hint3" aria-pressed="'+(S.h3?'true':'false')+'">ヒント3</button></div><div class="h3line" id="h3"></div><div class="hint" id="hintTx" hidden>左は'+cur.L.length+'行、右は'+cur.R.length+'行</div>'+confHTML();
+  $("#card").innerHTML='<div class="meta">'+esc(tl(cur.t))+'</div><p class="q">'+esc(cur.q)+'</p><div class="ansline" id="al"></div><div class="chips">'+pool.map(p=>'<button class="chip"'+(p.d?' data-dummy="1"':'')+' data-k="'+p.k+'" data-v="'+esc(p.v)+'">'+(p.k==="m"?fmt(p.v):esc(p.v))+'</button>').join('')+'<button class="chip sw" data-k="/">／</button><button class="chip clr" id="clr">全消し</button><button class="chip clr" id="hint">ヒント1</button><button class="chip clr" id="hint2">ヒント2</button><button class="chip clr'+(S.h3?' h3on':'')+'" id="hint3" aria-pressed="'+(S.h3?'true':'false')+'">ヒント3</button></div><div class="h3line" id="h3"></div><div class="hint" id="hintTx" hidden>左は'+cur.L.length+'行、右は'+cur.R.length+'行</div>'+confHTML();
   drawSlots();
 }
 function parseT(){
