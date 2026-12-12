@@ -27,6 +27,11 @@ header{margin-bottom:6px!important}h1{font-size:17px!important}.stat{font-size:1
 select{min-height:36px!important;padding:4px 6px!important;font-size:14px!important}
 .exp{padding:6px 10px!important;margin-bottom:8px!important;font-size:14px;line-height:1.5}.exp p{margin:2px 0!important}
 .card{padding:10px 12px!important}.meta{margin-bottom:2px!important;font-size:12px!important}.q{font-size:16px!important;margin:0 0 8px!important;line-height:1.55!important}
+.cv{min-height:48px;padding:8px 12px;border:1px dashed var(--line);border-radius:10px;margin-bottom:8px;font-size:22px;font-weight:700;text-align:right}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kk{min-height:44px;font-size:18px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit}
+.kk.kx{font-size:14px;color:var(--sub);border-style:dashed}
+#chint{grid-column:span 3}
 .ansline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:44px;padding:6px;border:1px dashed var(--line);border-radius:10px;margin-bottom:8px}
 .tok{min-height:34px;padding:2px 10px;border:1px solid var(--ok);border-radius:8px;background:var(--sel);font-weight:700;font-size:15px}
 .tok.sl2{border-color:var(--red);color:var(--red);background:transparent}
@@ -65,7 +70,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1p
   <div class="stat">今日 <b id="sToday">0</b> 問中 <b id="sTodayOk">0</b> 正解 ・ 累計 <span id="sAll">0</span> 問</div>
 </header>
 <div class="bar">
-  <div class="mode"><button data-mode="build" aria-pressed="true">組み立て</button><button data-mode="pick" aria-pressed="false">選ぶ</button><button data-mode="group" aria-pressed="false">分類</button></div>
+  <div class="mode"><button data-mode="build" aria-pressed="true">組み立て</button><button data-mode="pick" aria-pressed="false">選ぶ</button><button data-mode="group" aria-pressed="false">分類</button><button data-mode="calc" aria-pressed="false">計算</button></div>
   <select id="range" aria-label="出題の範囲"></select>
 </div>
 
@@ -382,16 +387,47 @@ const J=[
 {id:"j75",t:"繰延べ・見越し",q:"期首になった。前期末に計上した未払利息6,000円を元に戻す。",L:[["未払利息", 6000]],R:[["支払利息", 6000]],x:["前払利息", "受取利息"],e:"決算の仕訳の左右を逆にする（再振替）。払ったときに支払利息が二重にならないようにするためです。"},
 {id:"j76",t:"現金過不足",q:"決算になった。現金過不足（右に残っている）3,000円の原因が最後まで分からなかった。",L:[["現金過不足",3000]],R:[["雑収入",3000]],x:["雑損失","現金"],e:"右に残っている現金過不足を左で消し、あいた右には雑収入（収益）。左に残っていたときは雑損失でした。"}
 ];
-const CH={"基本":[1,"第1章"],"現金過不足":[2,"第2章"],"小切手・手形":[2.5,"第2・4章"],"手形（応用）":[4,"第4章"],"建設業の科目":[3,"第3章"],"前払・前受":[3.1,"第3章"],"返品":[3.2,"第3章"],"買掛・未払":[5,"第5章"],"立替":[5.1,"第5章"],"預り金":[5.2,"第5章"],"仮払・仮受":[5.3,"第5章"],"繰延べ・見越し":[6,"第6章"],"固定資産":[8,"第8章"],"減価償却":[8.1,"第8章"],"原価の振り替え":[14,"第14〜16章"],"決算整理":[21,"第21章"],"精算表":[21.1,"第21章"],"例外":[21.2,"第21章"]};
+const C=[
+{id:"x1",t:"当座預金",q:"当座預金の帳簿残高は500,000円。決算で調べると、支払いのために書いた小切手40,000円がまだ相手に渡されず金庫に残っていた。修正後の帳簿残高は？",ans:540000,u:"円",f:"帳簿残高＋未渡小切手",e:"渡していない小切手は、まだ預金から出ていないので帳簿に足し戻す。500,000＋40,000＝540,000。"},
+{id:"x2",t:"繰延べ・見越し",q:"10月1日に保険料1年分36,000円を払った。決算日は3月31日。前払保険料（来期の分）は？",ans:18000,u:"円",f:"1年分 × 来期の月数 ÷ 12",e:"10月〜3月の6か月が今期、4月〜9月の6か月が来期。36,000×6/12＝18,000。"},
+{id:"x3",t:"繰延べ・見越し",q:"12月1日に1,000,000円を年利3％で借りた（利息は返すときに後払い）。決算日は3月31日。未払利息は？",ans:10000,u:"円",f:"元本 × 年利 × 今期の月数 ÷ 12",e:"12月〜3月の4か月分。1,000,000×3％×4/12＝10,000。"},
+{id:"x4",t:"減価償却",q:"建物の取得原価2,000,000円、残存価額は取得原価の10％、耐用年数20年。定額法で1年分の減価償却費は？",ans:90000,u:"円",f:"（取得原価 − 残存価額）÷ 耐用年数",e:"残存価額は200,000。（2,000,000−200,000）÷20＝90,000。"},
+{id:"x5",t:"減価償却",q:"会計期間は4月1日〜3月31日。8月1日に機械1,200,000円（残存価額0円、耐用年数5年）を買った。定額法・月割で当期の減価償却費は？",ans:160000,u:"円",f:"1年分 × 使った月数 ÷ 12",e:"1年分は240,000。8月〜3月の8か月で240,000×8/12＝160,000。"},
+{id:"x6",t:"減価償却",q:"取得原価1,000,000円、期首の減価償却累計額250,000円の備品。定率法（償却率25％）で当期の減価償却費は？",ans:187500,u:"円",f:"（取得原価 − 期首の累計額）× 償却率",e:"定率法は、まだ残っている帳簿価額に率をかける。750,000×25％＝187,500。"},
+{id:"x7",t:"減価償却",q:"車両の取得原価3,000,000円、残存価額は取得原価の10％、走れる距離の合計は100,000km、当期は12,000km走った。生産高比例法で当期の減価償却費は？",ans:324000,u:"円",f:"（取得原価 − 残存価額）× 当期の利用量 ÷ 総利用量",e:"2,700,000×12,000/100,000＝324,000。"},
+{id:"x8",t:"減価償却",q:"取得原価600,000円、減価償却累計額360,000円の備品を200,000円で売った。固定資産売却損はいくら？",ans:40000,u:"円",f:"帳簿価額（取得原価 − 累計額）− 売った金額",e:"帳簿価額は240,000。200,000で売ったので40,000の損。"},
+{id:"x9",t:"引当金",q:"期末の完成工事未収入金800,000円と受取手形200,000円に、2％の貸倒引当金を設定する。貸倒引当金の残高は8,000円。繰入額は？",ans:12000,u:"円",f:"（債権の合計 × 率）− 今の残高",e:"必要な額は1,000,000×2％＝20,000。今8,000あるので差額の12,000を繰り入れる（差額補充法）。"},
+{id:"x10",t:"有価証券",q:"売買目的で持っている株式の帳簿価額は500,000円、期末の時価は470,000円。有価証券評価損はいくら？",ans:30000,u:"円",f:"帳簿価額 − 時価",e:"時価が下がった分が評価損。500,000−470,000＝30,000。"},
+{id:"x11",t:"有価証券",q:"1株800円で買った株式100株を、1株850円で売った。有価証券売却益はいくら？",ans:5000,u:"円",f:"（売った単価 − 帳簿の単価）× 株数",e:"（850−800）×100＝5,000。"},
+{id:"x12",t:"社債",q:"額面1,000,000円の社債を、額面100円につき98円で発行した。償還まで5年。償却原価法（定額法）で1年分の金利調整額は？",ans:4000,u:"円",f:"（額面 − 発行したときの金額）÷ 年数",e:"発行額は980,000。差額20,000を5年で割って4,000。社債の帳簿価額を毎年増やしていく。"},
+{id:"x13",t:"社債",q:"額面1,000,000円、年利2％の社債。半年分の社債利息は？",ans:10000,u:"円",f:"額面 × 年利 × 6 ÷ 12",e:"1,000,000×2％×6/12＝10,000。"},
+{id:"x14",t:"株式・剰余金",q:"資本金10,000,000円、資本準備金1,700,000円、利益準備金750,000円。1,000,000円の配当をする。積み立てる利益準備金は？",ans:50000,u:"円",f:"配当の10分の1と、（資本金の4分の1 − 両準備金の合計）の少ないほう",e:"配当の1/10は100,000。上限は2,500,000−2,450,000＝50,000。少ないほうの50,000。"},
+{id:"x15",t:"税金",q:"決算で、仮受消費税は300,000円、仮払消費税は180,000円だった。納める消費税（未払消費税）は？",ans:120000,u:"円",f:"仮受消費税 − 仮払消費税",e:"受け取った分から払った分を引いた差額を納める。300,000−180,000＝120,000。"},
+{id:"x16",t:"税金",q:"決算で法人税等が500,000円と決まった。中間申告で200,000円を払っている。未払法人税等は？",ans:300000,u:"円",f:"確定した法人税等 − 中間で払った分",e:"500,000−200,000＝300,000。"},
+{id:"x17",t:"材料費",q:"月初に材料100kg（1kg500円）があり、300kg（1kg600円）を買った。250kgを使った。先入先出法で材料費は？",ans:140000,u:"円",f:"古いものから順に使ったと考える",e:"100kg×500＋150kg×600＝50,000＋90,000＝140,000。"},
+{id:"x18",t:"材料費",q:"月初に材料100kg（1kg500円）。5日に100kg（1kg700円）を買い、10日に150kgを使った。移動平均法で10日の材料費は？",ans:90000,u:"円",f:"買うたびに平均単価を出し直す",e:"平均単価は（50,000＋70,000）÷200kg＝600。150kg×600＝90,000。"},
+{id:"x19",t:"材料費",q:"月初に材料200kg（90,000円）、当月に300kg（150,000円）を買い、400kgを使った。総平均法で材料費は？",ans:192000,u:"円",f:"（月初＋当月の金額）÷（月初＋当月の数量）× 使った量",e:"平均単価は240,000÷500kg＝480。400kg×480＝192,000。"},
+{id:"x20",t:"材料費",q:"材料の帳簿の数量は80kg、実際に数えたら76kgだった。1kgは500円。棚卸減耗損は？",ans:2000,u:"円",f:"（帳簿の数量 − 実際の数量）× 単価",e:"4kg×500＝2,000。"},
+{id:"x21",t:"労務費",q:"当月の賃金の支払いは500,000円。前月末の未払賃金は80,000円、当月末の未払賃金は100,000円。当月の賃金の消費額は？",ans:520000,u:"円",f:"当月の支払 − 前月の未払 ＋ 当月の未払",e:"前月分を引いて、当月の未払を足す。500,000−80,000＋100,000＝520,000。"},
+{id:"x22",t:"労務費",q:"予定賃率は1時間1,200円、当月の作業時間は500時間。予定賃率で計算した労務費は？",ans:600000,u:"円",f:"予定賃率 × 作業時間",e:"1,200×500＝600,000。"},
+{id:"x23",t:"労務費",q:"予定賃率で計算した労務費は600,000円、実際の消費額は620,000円だった。賃率差異はいくら？（金額だけ）",ans:20000,u:"円",f:"予定 − 実際",e:"実際のほうが20,000多いので不利差異（借方差異）。"},
+{id:"x24",t:"工事間接費",q:"当月の工事間接費は600,000円、全工事の直接作業時間は1,500時間。作業時間を基準にした配賦率は？",ans:400,u:"円/時間",f:"工事間接費 ÷ 基準の合計",e:"600,000÷1,500＝400。"},
+{id:"x25",t:"工事間接費",q:"配賦率は1時間400円。A工事の直接作業時間は600時間。A工事への配賦額は？",ans:240000,u:"円",f:"配賦率 × その工事の時間",e:"400×600＝240,000。"},
+{id:"x26",t:"工事間接費",q:"予定配賦率は1時間450円、実際の作業時間は1,000時間。実際の工事間接費は470,000円。配賦差異はいくら？（金額だけ）",ans:20000,u:"円",f:"予定配賦額 − 実際発生額",e:"予定配賦額は450,000。実際が20,000多いので不利差異（借方差異）。"},
+{id:"x27",t:"部門別計算",q:"補助部門（動力部）の費用300,000円を、直接配賦法で施工部門に配る。動力の使用量は第1部門600kWh、第2部門400kWh。第1部門への配賦額は？",ans:180000,u:"円",f:"補助部門費 × その部門の割合",e:"第1部門は6割。300,000×600/1,000＝180,000。直接配賦法では、補助部門どうしのやりとりは無視する。"},
+{id:"x28",t:"工事収益",q:"請負金額10,000,000円、見積総原価8,000,000円の工事。当期に発生した原価は2,000,000円。原価比例法で当期の完成工事高は？",ans:2500000,u:"円",f:"請負金額 × 当期の原価 ÷ 見積総原価",e:"進み具合は2,000,000÷8,000,000＝25％。10,000,000×25％＝2,500,000。"},
+{id:"x29",t:"工事収益",q:"前の問題の工事で、2年目までの原価の累計は6,000,000円になった。1年目の完成工事高は2,500,000円。2年目の完成工事高は？",ans:5000000,u:"円",f:"請負金額 × 累計の進み具合 − 前期までの完成工事高",e:"累計の進み具合は75％で7,500,000。前期の2,500,000を引いて5,000,000。"}
+];
+const CH={"基本":[1,"第1章"],"現金過不足":[2,"第2章"],"当座預金":[2.2,"第2章"],"小切手・手形":[2.5,"第2・4章"],"手形（応用）":[4,"第4章"],"建設業の科目":[3,"第3章"],"前払・前受":[3.1,"第3章"],"返品":[3.2,"第3章"],"買掛・未払":[5,"第5章"],"立替":[5.1,"第5章"],"預り金":[5.2,"第5章"],"仮払・仮受":[5.3,"第5章"],"繰延べ・見越し":[6,"第6章"],"固定資産":[8,"第8章"],"減価償却":[8.1,"第8章"],"有価証券":[7,"第7章"],"引当金":[10,"第10章"],"社債":[11,"第11章"],"株式・剰余金":[12,"第12章"],"税金":[13,"第13章"],"材料費":[15,"第15章"],"労務費":[16,"第16章"],"工事間接費":[18,"第18章"],"部門別計算":[19,"第19章"],"工事収益":[20,"第20章"],"原価の振り替え":[14,"第14〜16章"],"決算整理":[21,"第21章"],"精算表":[21.1,"第21章"],"例外":[21.2,"第21章"]};
 const chOrd=t=>CH[t]?CH[t][0]:99;
 const tl=t=>CH[t]?CH[t][1]+" "+t:t;
-for(const A of [Q,J]){const o=new Map(A.map((x,i)=>[x,i]));A.sort((a,b)=>chOrd(a.t)-chOrd(b.t)||o.get(a)-o.get(b))}
+for(const A of [Q,J,C]){const o=new Map(A.map((x,i)=>[x,i]));A.sort((a,b)=>chOrd(a.t)-chOrd(b.t)||o.get(a)-o.get(b))}
 const GK=[["現金", "資産"], ["普通預金", "資産"], ["当座預金", "資産"], ["受取手形", "資産"], ["営業外受取手形", "資産"], ["不渡手形", "資産"], ["完成工事未収入金", "資産"], ["売掛金", "資産"], ["未収入金", "資産"], ["立替金", "資産"], ["仮払金", "資産"], ["前払金", "資産"], ["貸付金", "資産"], ["手形貸付金", "資産"], ["未収利息", "資産"], ["前払保険料", "資産"], ["前払家賃", "資産"], ["未成工事支出金", "資産"], ["備品", "資産"], ["建物", "資産"], ["車両運搬具", "資産"], ["土地", "資産"], ["支払手形", "負債"], ["営業外支払手形", "負債"], ["工事未払金", "負債"], ["買掛金", "負債"], ["未払金", "負債"], ["未成工事受入金", "負債"], ["前受金", "負債"], ["預り金", "負債"], ["仮受金", "負債"], ["借入金", "負債"], ["手形借入金", "負債"], ["未払利息", "負債"], ["未払保険料", "負債"], ["前受家賃", "負債"], ["前受地代", "負債"], ["資本金", "純資産"], ["完成工事高", "収益"], ["売上", "収益"], ["受取利息", "収益"], ["受取家賃", "収益"], ["受取地代", "収益"], ["受取手数料", "収益"], ["雑収入", "収益"], ["完成工事原価", "費用"], ["材料費", "費用"], ["労務費", "費用"], ["外注費", "費用"], ["仕入", "費用"], ["給料", "費用"], ["支払家賃", "費用"], ["水道光熱費", "費用"], ["保険料", "費用"], ["通信費", "費用"], ["旅費交通費", "費用"], ["租税公課", "費用"], ["消耗品費", "費用"], ["支払利息", "費用"], ["手形売却損", "費用"], ["支払手数料", "費用"], ["減価償却費", "費用"], ["貸倒引当金繰入額", "費用"], ["雑損失", "費用"]];
 const GN=["資産","負債","純資産","収益","費用","例外"];
 const GM={"資産":"持っているもの・後でもらえるお金。増えたら左","負債":"後で払う・返す義務。増えたら右","純資産":"持ち主が出した元手など、返さなくていいもの。増えたら右","収益":"稼ぎ。増えたら右","費用":"使ってなくなったお金。増えたら左"};
 const GX={"減価償却累計額":"資産のマイナス。備品や建物の値打ちが減った分の合計で、増えたら右。負債ではありません。","貸倒引当金":"資産のマイナス。完成工事未収入金などが回収できないかもしれない分の見積もりで、増えたら右。","現金過不足":"一時的な置き場。帳簿と実際の現金のズレを、原因が分かるまで置いておく科目。決算までに別の科目へ移します。"};
 const K=[...GK.map(([a,g])=>({id:"g:"+a,t:g,q:a,o:GN,a:GN.indexOf(g),e:a+"は"+g+"。"+g+"は"+GM[g]+"。"+((a==="仮払金"||a==="仮受金")?"一時的な科目ですが、例外ではなく"+g+"として扱います。":"")})),...Object.entries(GX).map(([a,e])=>({id:"g:"+a,t:"例外",q:a,o:GN,a:5,e:a+"は例外。"+e}))];
-const ALL=[...Q,...J,...K];
+const ALL=[...Q,...J,...K,...C];
 const GMAP=Object.fromEntries(GK);
 const grpOf=a=>GMAP[a]||(GX[a]||/累計額$|^貸倒引当金$/.test(a)?"例外":"？");
 const ACC=["現金","現金過不足","普通預金","当座預金","受取手形","不渡手形","営業外受取手形","完成工事未収入金","売掛金","未収入金","立替金","仮払金","前払金","貸付金","手形貸付金","未収利息","前払保険料","前払利息","前払家賃","未成工事支出金","備品","土地","減価償却累計額","貸倒引当金","支払手形","営業外支払手形","工事未払金","買掛金","未払金","未成工事受入金","前受金","預り金","仮受金","借入金","手形借入金","未払利息","未払保険料","未払家賃","前受家賃","前受利息","前受地代","資本金","完成工事高","売上","受取利息","受取家賃","雑収入","受取地代","完成工事原価","材料費","労務費","外注費","仕入","給料","支払家賃","保険料","通信費","旅費交通費","租税公課","消耗品費","支払利息","手形売却損","支払手数料","減価償却費","貸倒引当金繰入額","貸倒損失","雑損失"];
@@ -456,9 +492,9 @@ async function initCloud(){
     if(d&&typeof d.s==="string"&&rt>S.turn&&adopt(d.s)){stats()}
   },err=>{clearTimeout(timer);cloudReady=false;setNote(first?NOTE_LOCAL:NOTE_FAIL)});
 }
-let cur=null,order=[],pick=null,bs=null;
+let cur=null,order=[],pick=null,bs=null,cs="";
 
-function src(){return S.mode==="build"?J:S.mode==="group"?K:Q}
+function src(){return S.mode==="build"?J:S.mode==="group"?K:S.mode==="calc"?C:Q}
 function fillRange(){
   const topics=[...new Set(src().map(x=>x.t))];
   if(!topics.includes(S.range))S.range="all";
@@ -499,10 +535,24 @@ function next(){
   const card=$("#card");
   if(!cur){card.innerHTML='<p class="empty">この範囲の問題はありません。</p>';return}
   if(cur.L){renderBuild();return}
+  if(cur.ans!==undefined){renderCalc();return}
   order=cur.id.startsWith("g:")?cur.o.map((_,i)=>i):shuffle(cur.o.map((_,i)=>i));
   const pair=cur.o.some(s=>s.includes("／"));
   const isG=cur.id.startsWith("g:");
   card.innerHTML='<div class="meta">'+(isG?'この科目はどのグループ？':esc(tl(cur.t))+esc(note))+'</div><p class="q"'+(isG?' style="font-size:24px;font-weight:700;text-align:center"':'')+'>'+esc(cur.q)+'</p>'+(pair?'<div class="cols"><span>左</span><span></span><span>右</span></div>':'')+(isG?'<div class="gopts">'+[[0,4],[1,2,3],[5]].map(r=>'<div class="opts g">'+r.map(i=>optHTML(cur.o[i],i)).join('')+'</div>').join('')+'</div>':'<div class="opts">'+order.map(i=>optHTML(cur.o[i],i)).join('')+'</div>')+confHTML();
+}
+function renderCalc(){
+  cs="";
+  const keys=["7","8","9","4","5","6","1","2","3","0","00","000",".","bs","c"];
+  const lab={bs:"1字消す",c:"全消し"};
+  $("#card").innerHTML='<div class="meta">'+esc(tl(cur.t))+'</div><p class="q">'+esc(cur.q)+'</p><div class="cv" id="cv"></div><div class="kp">'+keys.map(k=>'<button class="kk'+(lab[k]?' kx':'')+'" data-kd="'+k+'">'+(lab[k]||k)+'</button>').join('')+'<button class="kk kx" id="chint">ヒント（式）</button></div><div class="hint" id="cht" hidden>'+esc(cur.f)+'</div>'+confHTML();
+  drawCalc();
+}
+function drawCalc(){
+  const v=$("#cv");
+  if(!cs){v.innerHTML='<span class="ph">数字を押す（単位：'+esc(cur.u)+'）</span>'}
+  else{const [a,b]=cs.split(".");v.textContent=Number(a||0).toLocaleString("ja-JP")+(b!==undefined?"."+b:"")+" "+cur.u}
+  $("#conf").classList.toggle("on",cs!==""&&!isNaN(+cs));
 }
 function renderBuild(){
   bs={t:[]};
@@ -540,6 +590,13 @@ function drawSlots(){
 $("#card").addEventListener("click",e=>{
   const c=e.target.closest("[data-c]");
   const isB=cur&&cur.L;
+  if(cur&&cur.ans!==undefined){
+    if(c){if(cs!==""&&!isNaN(+cs))answer(+c.dataset.c);return}
+    if(e.target.closest("#chint")){$("#cht").hidden=false;return}
+    const k=e.target.closest("[data-kd]");
+    if(k){const d=k.dataset.kd;if(d==="bs")cs=cs.slice(0,-1);else if(d==="c")cs="";else if(d==="."){if(!cs.includes("."))cs=(cs||"0")+"."}else if(cs.replace(".","").length<12){cs=(cs==="0"&&d!==".")?d.replace(/^0+/,"")||"0":cs+d;if(/^0+\d/.test(cs))cs=cs.replace(/^0+/,"")}drawCalc()}
+    return;
+  }
   if(c){if(isB){if(parseT().full)answer(+c.dataset.c)}else if(pick!==null)answer(+c.dataset.c);return}
   if(isB){
     if(e.target.closest("#hint")){$("#hintTx").hidden=false;return}
@@ -561,6 +618,7 @@ function answer(c){
   let ok,mine="";
   const isB=!!cur.L;
   if(isB){const P=parseT().sides;ok=sideKey(P.L)===sideKey(cur.L)&&sideKey(P.R)===sideKey(cur.R);mine=entryText(P.L.map(r=>[r.a,r.m]),P.R.map(r=>[r.a,r.m]))}
+  else if(cur.ans!==undefined){ok=Math.abs(+cs-cur.ans)<1e-9;mine=fmt(+cs)+" "+cur.u}
   else ok=pick===cur.a;
   const it=S.items[cur.id]||{box:0,due:0,n:0,ok:0};
   S.turn++;it.n++;
@@ -569,14 +627,14 @@ function answer(c){
   S.items[cur.id]=it;
   S.log.push({id:cur.id,ok,c,d:today()});if(S.log.length>3000)S.log=S.log.slice(-3000);
   save();
-  const right=isB?entryText(cur.L,cur.R):cur.o[cur.a];
+  const right=isB?entryText(cur.L,cur.R):cur.ans!==undefined?fmt(cur.ans)+" "+cur.u:cur.o[cur.a];
   if(S.mode==="build"){
     if(isB){S.tw=S.tw||{};if(!ok){S.tw[cur.t]=(S.tw[cur.t]||0)+1;if(S.tw[cur.t]>=3){S.forcePick={t:cur.t,n:2};S.tw[cur.t]=0}}}
     else if(S.forcePick){S.forcePick.n--;if(S.forcePick.n<=0)S.forcePick=null}
     save();
   }
   const ex=$("#exp");ex.hidden=false;ex.className="exp"+(ok?"":" ng");
-  ex.innerHTML='<div class="hd">前の問題：'+(ok?"正解":"不正解")+'（'+CONF[c]+'）</div>'+(ok?'':'<div class="ans">正解は「'+esc(right)+'」</div>'+(mine?'<p>あなたの答え：'+esc(mine)+'</p>':''))+(ok&&isB?'<div class="ans">'+esc(right)+'</div>':'')+'<p>'+esc(cur.e)+'</p>';
+  ex.innerHTML='<div class="hd">前の問題：'+(ok?"正解":"不正解")+'（'+CONF[c]+'）</div>'+(ok?'':'<div class="ans">正解は「'+esc(right)+'」</div>'+(mine?'<p>あなたの答え：'+esc(mine)+'</p>':''))+(ok&&(isB||cur.ans!==undefined)?'<div class="ans">'+esc(right)+'</div>':'')+'<p>'+esc(cur.e)+'</p>';
   stats();next();
   try{window.scrollTo(0,0)}catch(e){}
 }
