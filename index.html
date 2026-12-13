@@ -683,7 +683,7 @@ function answer(c){
   const isB=!!cur.L;
   let P=null;if(isB){P=parseT().sides;ok=sideKey(P.L)===sideKey(cur.L)&&sideKey(P.R)===sideKey(cur.R);mine=entryText(P.L.map(r=>[r.a,r.m]),P.R.map(r=>[r.a,r.m]))}
   else if(cur.ans!==undefined){ok=Math.abs(+cs-cur.ans)<1e-9;mine=fmt(+cs)+" "+cur.u}
-  else ok=pick===cur.a;
+  else{ok=pick===cur.a;mine=cur.o[pick]}
   const it=S.items[cur.id]||{box:0,due:0,n:0,ok:0};
   S.turn++;it.n++;
   const cc=peek?2:c;
