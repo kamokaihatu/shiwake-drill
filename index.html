@@ -632,6 +632,7 @@ const entryText=(L,R)=>L.map(r=>r[0]+" "+fmt(r[1])).join("・")+" ／ "+R.map(r=
 function lineWhy(a,side,m){
   const g=grpOf(a),amt=m!=null?" "+fmt(m):"";
   if(a==="現金過不足")return a+amt+"：原因が分かるまでの一時的な置き場 → "+(side==="L"?"左":"右");
+  if(/差異$/.test(a))return a+amt+"：予定と実際の差を置いておく一時的な科目 → "+(side==="L"?"左":"右");
   if(g==="例外")return a+amt+"：資産のマイナス。"+(side==="R"?"増えたので右":"減ったので左");
   if(g==="？")return a+amt+" → "+(side==="L"?"左":"右");
   const leftUp=g==="資産"||g==="費用";
