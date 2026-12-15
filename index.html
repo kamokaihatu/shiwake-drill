@@ -142,15 +142,24 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1p
 #danger.arm{border-color:var(--red);color:var(--red)}
 .sum{margin-top:12px;white-space:pre-wrap;background:var(--paper);border-radius:12px;padding:12px;font-size:14px}
 .sum[hidden]{display:none}
+.wl{white-space:normal}
+.wl h3{font-size:15px;margin:10px 0 6px}
+.wl details{border-top:1px solid var(--line);padding:8px 0}
+.wl summary{cursor:pointer;line-height:1.5}
+.wl .wm{color:var(--sub);font-size:12px}
+.wl .wa{margin:6px 0 2px;font-weight:700}
+.wl .we{margin:0;color:var(--ink)}
 .note{color:var(--sub);font-size:13px;margin-top:18px}
 </style>
 <div class="tools">
   <button id="btnSum">まとめを作る</button>
   <button id="btnCopy" hidden>まとめをコピー</button>
+  <button id="btnWrong">間違えた問題</button>
   <button id="btnBk">記録のバックアップ</button>
   <button id="danger">記録を消す</button>
 </div>
 <div id="sum" class="sum" hidden></div>
+<div id="wl" class="sum wl" hidden></div>
 <div id="bk" class="sum" hidden>
   <div>下の文字をコピーしてメモなどに保存しておくと、記録が消えたときに戻せます。戻すときは、保存した文字を貼り付けて「この内容で戻す」を押します。</div>
   <textarea id="bkText" rows="4" style="width:100%;margin-top:8px;font:14px/1.4 monospace;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px"></textarea>
@@ -728,6 +737,18 @@ $("#btnSum").addEventListener("click",()=>{
 $("#btnCopy").addEventListener("click",async()=>{
   try{await navigator.clipboard.writeText($("#sum").textContent);$("#btnCopy").textContent="コピーしました"}catch(e){$("#btnCopy").textContent="長押しで選んでコピーしてください"}
 });
+function ansText(q){if(q.L)return entryText(q.L,q.R);if(q.ans!==undefined)return fmt(q.ans)+" "+q.u;return q.o[q.a]}
+function modeName(q){return q.L?"組立":q.ans!==undefined?"計算":q.id.startsWith("g:")?"分類":"選択"}
+function wrongList(){
+  const info={};
+  S.log.forEach((x,i)=>{const r=info[x.id]||(info[x.id]={bad:0,last:null,i:0});if(!x.ok)r.bad++;r.last=x.ok;r.i=i});
+  const rows=Object.entries(info).filter(([,r])=>r.bad>0).map(([id,r])=>({q:ALL.find(y=>y.id===id),...r})).filter(r=>r.q).sort((a,b)=>b.i-a.i);
+  const card=r=>'<details><summary>'+esc(r.q.id.startsWith("g:")?r.q.q+"（どのグループ？）":r.q.q)+'<div class="wm">'+modeName(r.q)+(r.q.id.startsWith("g:")?'':'・'+esc(tl(r.q.t)))+'・間違い'+r.bad+'回</div></summary><div class="wa">答え：'+esc(ansText(r.q))+'</div><p class="we">'+esc(r.q.e)+'</p></details>';
+  const still=rows.filter(r=>r.last===false),fixed=rows.filter(r=>r.last!==false);
+  const w=$("#wl");
+  w.innerHTML=rows.length?'<h3>まだ間違えたまま（'+still.length+'問）</h3>'+(still.map(card).join('')||'<p>なし</p>')+'<h3>その後は正解した（'+fixed.length+'問）</h3>'+(fixed.map(card).join('')||'<p>なし</p>')+'<p class="wm">新しく間違えた順です。問題を押すと答えと解説が開きます。</p>':'<p>間違えた問題はまだありません。</p>';
+}
+$("#btnWrong").addEventListener("click",()=>{const w=$("#wl");w.hidden=!w.hidden;if(!w.hidden)wrongList()});
 $("#btnBk").addEventListener("click",()=>{const b=$("#bk");b.hidden=!b.hidden;if(!b.hidden){$("#bkText").value=JSON.stringify(S);$("#bkMsg").textContent=""}});
 $("#bkCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#bkText").value);$("#bkMsg").textContent="コピーしました"}catch(e){$("#bkMsg").textContent="長押しで全部選んでコピーしてください"}});
 $("#bkLoad").addEventListener("click",()=>{try{const v=JSON.parse($("#bkText").value);if(!v||!v.items||!Array.isArray(v.log))throw 0;S=Object.assign({turn:0,items:{},log:[],range:"all",mode:"build"},v);save();fillRange();stats();next();$("#bkMsg").textContent="戻しました（"+S.log.length+"問分）"}catch(e){$("#bkMsg").textContent="読み込めませんでした。保存した文字をそのまま貼り付けてください"}});
