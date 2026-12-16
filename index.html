@@ -143,6 +143,8 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1p
 .sum{margin-top:12px;white-space:pre-wrap;background:var(--paper);border-radius:12px;padding:12px;font-size:14px}
 .sum[hidden]{display:none}
 .wl{white-space:normal}
+.step{margin-top:10px;padding:10px 12px;border:1px solid var(--ok);border-radius:10px}
+.step p{margin:4px 0}
 .wl h3{font-size:15px;margin:10px 0 6px;display:inline}
 .wl .sec{border:0;padding:6px 0}
 .wl .sec>summary{list-style:none;padding:4px 0}
@@ -530,10 +532,13 @@ async function initCloud(){
 let cur=null,order=[],pick=null,bs=null,cs="",peek=false,stp=[],si=0;
 
 function src(){return S.mode==="build"?J:S.mode==="group"?K:S.mode==="calc"?C:Q}
+function topicsOf(){return [...new Set(src().map(x=>x.t))]}
+function rlabel(t){return S.mode==="group"?t:tl(t)}
+function done(t){const a=src().filter(x=>x.t===t);return a.length>0&&a.every(x=>S.items[x.id]&&S.items[x.id].box>=2)}
 function fillRange(){
-  const topics=[...new Set(src().map(x=>x.t))];
+  const topics=topicsOf();
   if(!topics.includes(S.range))S.range="all";
-  $("#range").innerHTML='<option value="all">すべての範囲</option>'+topics.map(t=>'<option value="'+esc(t)+'">'+esc(S.mode==="group"?t:tl(t))+'</option>').join('');
+  $("#range").innerHTML='<option value="all">すべての範囲</option>'+topics.map(t=>'<option value="'+esc(t)+'">'+esc(rlabel(t))+(done(t)?'（済）':'')+'</option>').join('');
   $("#range").value=S.range;
   for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",b.dataset.mode===S.mode?"true":"false");
 }
@@ -708,6 +713,7 @@ function answer(c){
   let P=null;if(isB){P=parseT().sides;ok=sideKey(P.L)===sideKey(cur.L)&&sideKey(P.R)===sideKey(cur.R);mine=entryText(P.L.map(r=>[r.a,r.m]),P.R.map(r=>[r.a,r.m]))}
   else if(cur.ans!==undefined){ok=Math.abs(+cs-cur.ans)<1e-9;mine=fmt(+cs)+" "+cur.u}
   else{ok=pick===cur.a;mine=cur.o[pick]}
+  const inSrc=src().includes(cur),wasDone=inSrc&&done(cur.t);
   const it=S.items[cur.id]||{box:0,due:0,n:0,ok:0};
   S.turn++;it.n++;
   const cc=peek?2:c;
@@ -722,12 +728,20 @@ function answer(c){
     else if(S.forcePick){S.forcePick.n--;if(S.forcePick.n<=0)S.forcePick=null}
     save();
   }
+  let step="";
+  if(inSrc&&!wasDone&&done(cur.t)){
+    const ts=topicsOf(),i=ts.indexOf(cur.t),left=ts.filter(t=>!done(t)),nx=ts.slice(i+1).concat(ts.slice(0,i)).find(t=>!done(t));
+    if(!left.length)step='<div class="step"><b>'+modeName(cur)+'のすべての範囲がひと通りできました。</b><p>このあとは、間をあけて復習の問題が出ます。</p></div>';
+    else if(S.range==="all")step='<div class="step"><b>'+esc(rlabel(cur.t))+'がひと通りできました。</b><p>残りは'+left.length+'範囲です。</p></div>';
+    else step='<div class="step"><b>'+esc(rlabel(cur.t))+'がひと通りできました。</b><p>このまま続けると復習の問題が出ます。</p><button class="exb" data-go="'+esc(nx)+'">次へ：'+esc(rlabel(nx))+'</button></div>';
+    fillRange();
+  }
   const ex=$("#exp");ex.hidden=false;ex.className="exp"+(ok?"":" ng");
-  ex.innerHTML='<div class="hd">前の問題：'+(ok?"正解":peek?"答えは別でした。少しあとでもう一度出します":"不正解")+'（'+CONF[c]+(peek?'・解説を見た':'')+'）</div>'+(ok?'':'<div class="ans">正解は「'+esc(right)+'」</div>'+(mine?'<p>あなたの答え：'+esc(mine)+'</p>':'')+howTo(P))+(ok&&(isB||cur.ans!==undefined)?'<div class="ans">'+esc(right)+'</div>':'')+'<p>'+esc(cur.e)+'</p>';
+  ex.innerHTML='<div class="hd">前の問題：'+(ok?"正解":peek?"答えは別でした。少しあとでもう一度出します":"不正解")+'（'+CONF[c]+(peek?'・解説を見た':'')+'）</div>'+(ok?'':'<div class="ans">正解は「'+esc(right)+'」</div>'+(mine?'<p>あなたの答え：'+esc(mine)+'</p>':'')+howTo(P))+(ok&&(isB||cur.ans!==undefined)?'<div class="ans">'+esc(right)+'</div>':'')+'<p>'+esc(cur.e)+'</p>'+step;
   stats();next();
   try{window.scrollTo(0,0)}catch(e){}
 }
-$("#exp").addEventListener("click",e=>{if(e.target.closest("#howb")){const v=$("#howv");v.hidden=!v.hidden;e.target.closest("#howb").textContent=v.hidden?"解き方を見る":"解き方を閉じる"}});
+$("#exp").addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){S.range=g.dataset.go;save();fillRange();next();g.closest(".step").innerHTML="<b>"+esc(rlabel(S.range))+"に進みました。</b>";return}if(e.target.closest("#howb")){const v=$("#howv");v.hidden=!v.hidden;e.target.closest("#howb").textContent=v.hidden?"解き方を見る":"解き方を閉じる"}});
 function stats(){
   const t=S.log.filter(x=>x.d===today());
   $("#sToday").textContent=t.length;$("#sTodayOk").textContent=t.filter(x=>x.ok).length;$("#sAll").textContent=S.log.length;
