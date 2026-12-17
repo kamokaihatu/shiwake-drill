@@ -740,7 +740,7 @@ function answer(c){
     if(nx)step='<div class="step"><b>この範囲はひと通りできています。</b><p>今は復習の問題が出ています。</p><button class="exb" data-go="'+esc(nx)+'">次へ：'+esc(rlabel(nx))+'</button></div>';
   }
   const ex=$("#exp");ex.hidden=false;ex.className="exp"+(ok?"":" ng");
-  ex.innerHTML='<div class="hd">前の問題：'+(ok?"正解":peek?"答えは別でした。少しあとでもう一度出します":"不正解")+'（'+CONF[c]+(peek?'・解説を見た':'')+'）</div>'+(ok?'':'<div class="ans">正解は「'+esc(right)+'」</div>'+(mine?'<p>あなたの答え：'+esc(mine)+'</p>':'')+howTo(P))+(ok&&(isB||cur.ans!==undefined)?'<div class="ans">'+esc(right)+'</div>':'')+'<p>'+esc(cur.e)+'</p>'+step;
+  ex.innerHTML='<div class="hd">前の問題：'+(ok?"正解":peek?"答えは別でした。少しあとでもう一度出します":"不正解")+'（'+CONF[c]+(peek?'・解説を見た':'')+'）</div>'+(ok?'':'<div class="ans">正解は「'+esc(right)+'」</div>'+(mine?'<p>あなたの答え：'+esc(mine)+'</p>':'')+howTo(P))+(ok&&(isB||cur.ans!==undefined)?'<div class="ans">'+esc(right)+'</div>':'')+'<p>'+esc(cur.e)+'</p>'+(ok?howTo(null):'')+step;
   stats();next();
   try{window.scrollTo(0,0)}catch(e){}
 }
