@@ -647,8 +647,8 @@ async function initCloud(){
 let cur=null,order=[],pick=null,bs=null,cs="",peek=false,stp=[],si=0;
 
 function src(){return S.mode==="exam"?H:S.mode==="build"?J:S.mode==="group"?K:S.mode==="calc"?C:Q}
-function topicsOf(){return [...new Set(src().map(x=>x.t))]}
-function rlabel(t){return S.mode==="group"?t:tl(t)}
+function topicsOf(){const a=[...new Set(src().map(x=>x.t))];if(S.mode!=="exam")return a;const k=t=>/^第[\d・]+問/.test(t)?100+a.indexOf(t):(CH[t]?CH[t][0]:99);return a.sort((x,y)=>k(x)-k(y))}
+function rlabel(t){return S.mode==="group"?t:(S.mode==="exam"&&!/^第[\d・]+問/.test(t))?"第1問 仕訳："+tl(t):tl(t)}
 function done(t){const a=src().filter(x=>x.t===t);return a.length>0&&a.every(x=>S.items[x.id]&&S.items[x.id].box>=2)}
 function fillRange(){
   const topics=topicsOf();
