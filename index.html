@@ -159,7 +159,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1p
   <button id="btnSum">まとめを作る</button>
   <button id="btnCopy" hidden>まとめをコピー</button>
   <button id="btnWrong">解いた問題</button>
-  <button id="btnBk">記録のバックアップ</button>
+  <button id="btnAi">AI用に記録を書き出す</button><button id="btnBk">記録のバックアップ</button>
   <button id="danger">記録を消す</button>
 </div>
 <div id="sum" class="sum" hidden></div>
@@ -874,6 +874,26 @@ $("#btnSum").addEventListener("click",()=>{
   const wrongQ=[...new Set(recent.filter(x=>!x.ok).map(x=>x.id))].slice(-3).map(id=>ALL.find(y=>y.id===id)).filter(Boolean).map(q=>"・"+q.q);
   const txt="仕訳ドリルのまとめ（"+today()+"）\n今日："+t.length+"問中"+okN+"問正解\n累計："+S.log.length+"問中"+allOk+"問正解\n苦手（最近60問で不正解か自信なし）："+(weak.join("、")||"なし")+"\n最近間違えた問題：\n"+(wrongQ.join("\n")||"なし");
   const s=$("#sum");s.hidden=false;s.textContent=txt;$("#btnCopy").hidden=false;
+});
+$("#btnAi").addEventListener("click",()=>{
+  const L=S.log,info={},days={},mm={};
+  L.forEach((x,i)=>{const q=ALL.find(y=>y.id===x.id);if(!q)return;const r=info[x.id]||(info[x.id]={q,bad:0,good:0,c2:0,last:null,i:0});if(x.ok)r.good++;else r.bad++;if(x.c===2)r.c2++;r.last=x.ok;r.i=i;days[x.d]=(days[x.d]||0)+1});
+  const pct=(a,b)=>b?Math.round(a*100/b)+"%":"-";
+  const lines=["仕訳ドリルの記録（"+today()+"時点）","回答数："+L.length+"回（正解"+L.filter(x=>x.ok).length+"回、"+pct(L.filter(x=>x.ok).length,L.length)+"）"];
+  const dk=Object.keys(days).sort();if(dk.length)lines.push("期間："+dk[0]+"〜"+dk[dk.length-1]+"（"+dk.length+"日）","最近の日ごとの回答数："+dk.slice(-10).map(d=>d.slice(5)+" "+days[d]+"回").join("、"));
+  const modes=[["分類",K],["選択",Q],["組立",J],["計算",C],["本番",H]];
+  lines.push("","モードごと（解いた問題数／全問、正解率、自信ありの割合）");
+  for(const [n,arr] of modes){const ids=new Set(arr.map(q=>q.id)),lg=L.filter(x=>ids.has(x.id));const u=new Set(lg.map(x=>x.id)).size;lines.push(n+"："+u+"／"+arr.length+"問、"+pct(lg.filter(x=>x.ok).length,lg.length)+"、自信あり"+pct(lg.filter(x=>x.c===0).length,lg.length))}
+  const tp={};
+  for(const r of Object.values(info)){const k=modeName(r.q)+"・"+(r.q.id.startsWith("g:")?"分類":tl(r.q.t));const o=tp[k]||(tp[k]={n:0,ok:0,bad:0});o.n+=r.good+r.bad;o.ok+=r.good;o.bad+=r.bad}
+  const tw=Object.entries(tp).filter(([,o])=>o.bad>0).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n).slice(0,15);
+  lines.push("","正解率の低い範囲（回答数、正解率）");tw.forEach(([k,o])=>lines.push(k+"："+o.n+"回、"+pct(o.ok,o.n)));if(!tw.length)lines.push("なし");
+  const rows=Object.values(info).sort((a,b)=>b.i-a.i),short=q=>(q.id.startsWith("g:")?q.q+"（どのグループ？）":q.q).slice(0,60);
+  const still=rows.filter(r=>r.last===false);
+  lines.push("","まだ間違えたままの問題（"+still.length+"問、新しい順）");still.slice(0,40).forEach(r=>lines.push("・"+modeName(r.q)+" "+r.q.id+"："+short(r.q)+"（間違い"+r.bad+"回）"));if(!still.length)lines.push("なし");
+  const unsure=rows.filter(r=>r.last!==false&&r.c2>0);
+  lines.push("","正解したが「全然わからない」を押したことがある問題（"+unsure.length+"問）");unsure.slice(0,20).forEach(r=>lines.push("・"+modeName(r.q)+" "+r.q.id+"："+short(r.q)));if(!unsure.length)lines.push("なし");
+  const s=$("#sum");s.hidden=false;s.textContent=lines.join("\n");const b=$("#btnCopy");b.hidden=false;b.textContent="まとめをコピー";
 });
 $("#btnCopy").addEventListener("click",async()=>{
   try{await navigator.clipboard.writeText($("#sum").textContent);$("#btnCopy").textContent="コピーしました"}catch(e){$("#btnCopy").textContent="長押しで選んでコピーしてください"}
