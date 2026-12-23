@@ -79,9 +79,10 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1p
   <div class="stat">今日 <b id="sToday">0</b> 問中 <b id="sTodayOk">0</b> 正解 ・ 累計 <span id="sAll">0</span> 問</div>
 </header>
 <div class="bar">
-  <div class="mode"><button data-mode="group" aria-pressed="false">分類</button><button data-mode="pick" aria-pressed="false">選択</button><button data-mode="build" aria-pressed="true">組立</button><button data-mode="calc" aria-pressed="false">計算</button><button data-mode="exam" aria-pressed="false">本番</button></div>
+  <div class="mode"><button data-kind="prac" aria-pressed="true">練習</button><button data-kind="exam" aria-pressed="false">本番</button><button data-kind="past" aria-pressed="false">過去問</button></div>
   <select id="range" aria-label="出題の範囲"></select>
 </div>
+<div class="mode sub" id="sub"><button data-mode="group" aria-pressed="false">分類</button><button data-mode="pick" aria-pressed="false">選択</button><button data-mode="build" aria-pressed="true">組立</button><button data-mode="calc" aria-pressed="false">計算</button></div>
 
 <style>
 .exp{border-left:4px solid var(--ok);background:var(--paper);border-radius:0 12px 12px 0;padding:12px 14px;margin-bottom:16px}
@@ -114,6 +115,8 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1p
 .empty{color:var(--sub);text-align:center;padding:24px 0}
 .mode{display:flex;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .mode button{flex:1;min-height:44px;border:0;background:var(--paper);font-size:15px}
+.mode.sub{margin:-2px 0 10px}
+.mode.sub button{min-height:34px!important;font-size:13px!important}
 .mode button[aria-pressed=true]{background:var(--ok);color:var(--bg);font-weight:700}
 .jr{display:grid;gap:10px;margin-bottom:12px}
 @media(min-width:560px){.jr{grid-template-columns:1fr 1fr}}
@@ -920,9 +923,10 @@ async function initCloud(){
 }
 let cur=null,order=[],pick=null,bs=null,cs="",peek=false,stp=[],si=0;
 
-function src(){return S.mode==="exam"?H:S.mode==="build"?J:S.mode==="group"?K:S.mode==="calc"?C:Q}
+const isPast=q=>/^p\d+-/.test(q.id);
+function src(){return S.mode==="past"?H.filter(isPast):S.mode==="exam"?H.filter(q=>!isPast(q)):S.mode==="build"?J:S.mode==="group"?K:S.mode==="calc"?C:Q}
 function topicsOf(){const a=[...new Set(src().map(x=>x.t))];if(S.mode!=="exam")return a;const k=t=>/^過去問/.test(t)?200+a.indexOf(t):/^第[\d・]+問/.test(t)?100+a.indexOf(t):(CH[t]?CH[t][0]:99);return a.sort((x,y)=>k(x)-k(y))}
-function rlabel(t){return S.mode==="group"?t:(S.mode==="exam"&&!/^(第[\d・]+問|過去問)/.test(t))?"第1問 仕訳："+tl(t):tl(t)}
+function rlabel(t){return S.mode==="group"?t:S.mode==="past"?t.replace(/^過去問 /,""):(S.mode==="exam"&&!/^(第[\d・]+問|過去問)/.test(t))?"第1問 仕訳："+tl(t):tl(t)}
 function done(t){const a=src().filter(x=>x.t===t);return a.length>0&&a.every(x=>S.items[x.id]&&S.items[x.id].box>=2)}
 function fillRange(){
   const topics=topicsOf();
@@ -930,9 +934,13 @@ function fillRange(){
   $("#range").innerHTML='<option value="all">すべての範囲</option>'+topics.map(t=>'<option value="'+esc(t)+'">'+esc(rlabel(t))+(done(t)?'（済）':'')+'</option>').join('');
   $("#range").value=S.range;
   for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",b.dataset.mode===S.mode?"true":"false");
+  const kd=S.mode==="exam"||S.mode==="past"?S.mode:"prac";
+  for(const b of document.querySelectorAll("[data-kind]"))b.setAttribute("aria-pressed",b.dataset.kind===kd?"true":"false");
+  $("#sub").hidden=kd!=="prac";
 }
 $("#range").addEventListener("change",e=>{S.range=e.target.value;save();next()});
-for(const b of document.querySelectorAll("[data-mode]"))b.addEventListener("click",()=>{S.mode=b.dataset.mode;save();fillRange();next()});
+for(const b of document.querySelectorAll("[data-mode]"))b.addEventListener("click",()=>{S.mode=b.dataset.mode;S.prac=S.mode;save();fillRange();next()});
+for(const b of document.querySelectorAll("[data-kind]"))b.addEventListener("click",()=>{const k=b.dataset.kind;const nm=k==="prac"?(S.prac||"build"):k;if(nm===S.mode)return;S.mode=nm;S.range="all";save();fillRange();next()});
 
 function pool(){return src().filter(x=>S.range==="all"||x.t===S.range)}
 function choose(){
@@ -1173,7 +1181,7 @@ $("#btnCopy").addEventListener("click",async()=>{
   try{await navigator.clipboard.writeText($("#sum").textContent);$("#btnCopy").textContent="コピーしました"}catch(e){$("#btnCopy").textContent="長押しで選んでコピーしてください"}
 });
 function ansText(q){if(q.L)return entryText(q.L,q.R);if(q.ans!==undefined)return fmt(q.ans)+" "+q.u;return q.o[q.a]}
-function modeName(q){return (q.list||H.includes(q))?"本番":q.L?"組立":q.ans!==undefined?"計算":q.id.startsWith("g:")?"分類":"選択"}
+function modeName(q){return isPast(q)?"過去問":(q.list||H.includes(q))?"本番":q.L?"組立":q.ans!==undefined?"計算":q.id.startsWith("g:")?"分類":"選択"}
 function wrongList(){
   const info={};
   S.log.forEach((x,i)=>{const r=info[x.id]||(info[x.id]={bad:0,good:0,last:null,i:0});if(x.ok)r.good++;else{r.bad++;if(x.a)r.mine=x.a}r.last=x.ok;r.i=i});
