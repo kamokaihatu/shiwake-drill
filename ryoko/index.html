@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>旅行業務取扱管理者 一問一答ドリル</title>
+<meta name="claude:search" content="旅行業務取扱管理者試験(国内・総合)と旅程管理主任者の勉強用の一問一答ドリル。旅行業法、約款、登録区分、取消料、旅程保証、特別補償などを、選ぶ・並べる・仕分けの3形式でタップだけで解く。間違えた問題や自信の低い問題を自動で出し直す。スマホ向けの単語カード・クイズ風の1画面ドリル。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--ink:#1d2625;--sub:#5d6b69;--line:#d9dfdc;--acc:#0f766e;--accbg:#e1f2ef;--ok:#15803d;--okbg:#e3f4e8;--ng:#b42318;--ngbg:#fde8e6;--sel:#fff3c4}
+@media (prefers-color-scheme:dark){:root{--bg:#141918;--card:#1d2423;--ink:#e8eeec;--sub:#9fb0ad;--line:#33403e;--acc:#4fd1c0;--accbg:#173431;--ok:#6fdc8c;--okbg:#17301f;--ng:#ff8a7d;--ngbg:#3a1d1a;--sel:#4a4217}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-size:15px;line-height:1.55;padding:max(8px,env(safe-area-inset-top)) 10px 28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:560px;margin:0 auto}
+h1{font-size:16px;margin:2px 0 0;font-weight:700}
+.stat{font-size:12px;color:var(--sub);margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>旅行業務取扱管理者 一問一答ドリル</h1>
+<div class="stat" id="stat">今日 0問中 0正解・累計 0問</div>
+
+<style>
+.row{display:flex;gap:6px;margin-bottom:6px}
+.row select{flex:1;min-width:0;font:inherit;font-size:13px;padding:6px 4px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.seg{display:flex;flex:1.3;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;font:inherit;font-size:13px;padding:6px 2px;border:0;background:var(--card);color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--acc);color:#fff;font-weight:700}
+</style>
+<div class="row">
+  <div class="seg" id="modes"></div>
+  <select id="range" aria-label="範囲"></select>
+</div>
+
+<style>
+.fb{border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin-bottom:6px;font-size:12.5px;background:var(--card);min-height:20px}
+.fb.ok{border-color:var(--ok);background:var(--okbg)}
+.fb.ng{border-color:var(--ng);background:var(--ngbg)}
+.fb b.r{font-weight:700}
+.fb .ans{font-weight:700}
+.fb .ex{color:var(--sub)}
+</style>
+<div class="fb" id="fb"><span class="ex">答えて自信ボタンを押すと、ここに前の問題の解説が出ます。</span></div>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+.unit{font-size:11px;color:var(--acc);font-weight:700;margin-bottom:2px}
+.note{font-size:11.5px;color:var(--ng);margin-bottom:2px}
+.q{font-size:15px;font-weight:500;margin:0 0 8px}
+.opts{display:grid;gap:6px}
+.opt{font:inherit;font-size:13.5px;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+.opt.sel{background:var(--sel);border-color:var(--acc);font-weight:700}
+.grid2{grid-template-columns:1fr 1fr}
+.conf{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:9px}
+.conf button{font:inherit;font-size:13px;font-weight:700;padding:9px 2px;border:0;border-radius:10px;color:#fff;cursor:pointer}
+.conf button:disabled{opacity:.35;cursor:default}
+.c3{background:#0f766e}.c2{background:#a16207}.c1{background:#6b7280}
+.line{min-height:38px;border:1px dashed var(--line);border-radius:10px;padding:5px;display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px;align-items:center}
+.chip{font:inherit;font-size:12.5px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.chip.in{background:var(--accbg);border-color:var(--acc);cursor:default}
+.pool{display:flex;flex-wrap:wrap;gap:5px}
+.ctl{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.ctl button{font:inherit;font-size:12px;padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.hint{font-size:12px;color:var(--sub);margin-top:4px}
+.word{font-size:17px;font-weight:700;margin:2px 0 10px}
+</style>
+<div class="card" id="card"></div>
+
+<style>
+.tools{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.tools button{font:inherit;font-size:12px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.tools button.warn{border-color:var(--ng);color:var(--ng)}
+#box{display:none;width:100%;margin-top:8px;font:inherit;font-size:12px;min-height:110px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:6px}
+#boxbtns{display:none;gap:6px;margin-top:6px}
+#boxbtns button{font:inherit;font-size:12px;padding:6px 10px;border:1px solid var(--acc);border-radius:8px;background:var(--accbg);color:var(--ink);cursor:pointer}
+.foot{margin-top:14px;font-size:11.5px;color:var(--sub)}
+.foot a{color:var(--acc)}
+</style>
+<div class="tools">
+  <button id="bSum">まとめを作る</button>
+  <button id="bCopy">まとめをコピー</button>
+  <button id="bBak">記録のバックアップ</button>
+  <button id="bRes">バックアップから戻す</button>
+  <button id="bClr" class="warn">記録を消す</button>
+</div>
+<textarea id="box" placeholder=""></textarea>
+<div id="boxbtns"><button id="bBoxCopy">コピー</button><button id="bBoxRestore">この内容で戻す</button></div>
+
+<div class="foot">
+問題は公開資料(観光庁・各都道府県の旅行業登録の案内、標準旅行業約款の公開テキスト、試験の概要)の論点を元にした自作で、過去問の転載ではありません。金額・日数は令和8年度の試験要項と、お手持ちの教科書で必ず確認してください(食い違ったら教科書が正)。観光地理は一般的な知識で作った入門用で、公式の出題範囲の全部ではありません。
+過去問の公式公開:<a href="https://www.mlit.go.jp/kankocho/shiken_kanrisha.html" target="_blank" rel="noopener">観光庁 旅行業務取扱管理者試験のページ</a>(地域限定は観光庁、総合は日本旅行業協会、国内は全国旅行業協会が実施)。
+</div>
+</div>
+
+<script>
+"use strict";
+var KEY="ryoko-drill-v1";
+var GAP=[2,4,9,20,45];
+
+/* ===== 選ぶ形式 [id, 単元, 問題文, 選択肢(先頭が正解), 解説] ===== */
+var QR=[
+["r01","登録区分","第1種旅行業の登録を申請する先は?",["観光庁長官","主たる営業所の所在地を管轄する都道府県知事","営業所の所在地の市区町村長","日本旅行業協会の会長"],"第1種だけ観光庁長官。第2種・第3種・地域限定・旅行業者代理業は、主たる営業所の所在地を管轄する都道府県知事。"],
+["r02","登録区分","第2種旅行業の登録を申請する先は?",["主たる営業所の所在地を管轄する都道府県知事","観光庁長官","全国旅行業協会","営業所の所在地の市区町村長"],"第1種以外は都道府県知事。観光庁長官は第1種だけ。"],
+["r03","登録区分","旅行業の登録の有効期間は?",["登録の日から5年","登録の日から3年","登録の日から7年","登録の日から10年"],"有効期間は登録の日から起算して5年(法6条の2)。"],
+["r04","登録区分","更新登録の申請は、有効期間の満了の日のいつまでに行う?",["2か月前まで","1か月前まで","3か月前まで","14日前まで"],"有効期間の満了の日の2か月前までに申請する。"],
+["r05","登録区分","海外の募集型企画旅行を実施できる旅行業者は?",["第1種旅行業者だけ","第1種と第2種","第1種・第2種・第3種","すべての旅行業者"],"海外の募集型は第1種だけ。第2種は国内の募集型まで。受注型・手配旅行は海外もできる。"],
+["r06","登録区分","第2種旅行業者について正しいものは?",["国内の募集型企画旅行を実施できる","海外の募集型企画旅行を実施できる","受注型企画旅行は国内のみ実施できる","手配旅行は取り扱えない"],"第2種は、募集型は国内のみ。受注型(国内・海外)と手配旅行はできる。"],
+["r07","登録区分","第3種旅行業者が実施できる国内の募集型企画旅行は?",["営業所のある市町村と隣接市町村などの区域内のもの","全国どこでもできる","実施できない","海外を含むものだけ"],"第3種の募集型は国内で、拠点区域(営業所の市町村と隣接市町村等)の中に限る。"],
+["r08","登録区分","第3種旅行業者は、海外の受注型企画旅行を実施できる?",["できる(国内・海外とも)","できない","隣接市町村への旅行だけできる","第1種の代理としてだけできる"],"受注型・手配旅行は第1種〜第3種とも国内・海外ができる。区域の制限があるのは募集型。"],
+["r09","登録区分","旅行業者代理業とは?",["所属する旅行業者1社を代理して旅行業務を行う","複数の旅行業者を代理して行う","自社の名前で企画旅行を実施する","旅行サービス手配業のこと"],"代理できるのは1社だけ。2社以上を代理する者は登録を拒否される。"],
+["r10","登録区分","旅行業の登録を取り消された者は、取消しの日から何年たつまで登録を拒否される?",["5年","3年","2年","10年"],"取消しの日から5年を経過していない者は、登録の拒否事由になる(法6条)。"],
+["h01","保証金","第1種旅行業の営業保証金の最低額は?",["7,000万円","1,100万円","300万円","1億円"],"第1種7,000万円/第2種1,100万円/第3種300万円/地域限定15万円。取引額が大きいと増える。"],
+["h02","保証金","第2種旅行業の営業保証金の最低額は?",["1,100万円","7,000万円","700万円","300万円"],"700万円は第2種の基準資産。営業保証金は1,100万円。"],
+["h03","保証金","第3種旅行業の営業保証金の最低額は?",["300万円","1,100万円","100万円","60万円"],"60万円は第3種の弁済業務保証金分担金。営業保証金は300万円。"],
+["h04","保証金","地域限定旅行業の営業保証金の最低額は?",["15万円","100万円","3万円","60万円"],"100万円は基準資産、3万円は分担金。営業保証金は15万円。"],
+["h05","保証金","第1種旅行業の基準資産は?",["3,000万円以上","7,000万円以上","1,400万円以上","1,100万円以上"],"基準資産は第1種3,000万円/第2種700万円/第3種300万円/地域限定100万円。旅行業者代理業は不要。"],
+["h06","保証金","第2種旅行業の弁済業務保証金分担金の最低額は?",["220万円","1,100万円","60万円","1,400万円"],"分担金は営業保証金の約5分の1。第1種1,400万円/第2種220万円/第3種60万円/地域限定3万円。"],
+["h07","保証金","旅行業協会の保証社員になると、営業保証金の供託に代えて何を納付する?",["弁済業務保証金分担金","基準資産","供託書の写し","登録免許税"],"保証社員は分担金を協会に納付すれば、営業保証金の供託は不要。"],
+["h08","保証金","営業保証金の供託は、いつまでにする?",["登録の通知を受けた日から14日以内","事業を開始した日から14日以内","登録の日から30日以内","事業開始後2か月以内"],"供託して届け出た後でなければ事業を開始できない。『開始してから14日』は誤り。"],
+["h09","保証金","基準資産額を求める式は?",["資産の総額−負債の総額−不良債権等−必要な営業保証金(分担金)","資産の総額−負債の総額","資産の総額−不良債権等","資産の総額−負債の総額+営業保証金"],"営業保証金(または分担金)の額も引いてから、基準資産以上かを見る。"],
+["h10","保証金","旅行業者代理業の登録で、基準資産や営業保証金は?",["どちらも不要","基準資産だけ必要","営業保証金だけ必要","どちらも必要"],"代理業は所属する旅行業者が責任を負うので、どちらも不要。"],
+["m01","管理者・試験","旅行業務取扱管理者は、営業所ごとに何人以上選任する?",["1人以上","2人以上","主たる営業所だけ","営業所10か所につき1人"],"営業所ごとに1人以上(法11条の2)。"],
+["m02","管理者・試験","海外旅行を取り扱う営業所に選任できる旅行業務取扱管理者は?",["総合旅行業務取扱管理者試験の合格者","国内旅行業務取扱管理者試験の合格者","地域限定試験の合格者","旅程管理主任者"],"海外を扱う営業所は総合の合格者が必要。"],
+["m03","管理者・試験","国内旅行だけを取り扱う営業所に選任できるのは?",["総合または国内の試験の合格者","総合の合格者だけ","国内の合格者だけ","旅程管理主任者"],"国内だけの営業所は、総合・国内のどちらの合格者でもよい。"],
+["m04","管理者・試験","選任した旅行業務取扱管理者に、旅行業協会の定期研修を受けさせる間隔は?",["5年ごと","毎年","3年ごと","10年ごと"],"5年ごとの定期研修が義務(法11条の2第7項)。"],
+["m05","管理者・試験","総合旅行業務取扱管理者試験を実施する団体は?",["日本旅行業協会(JATA)","全国旅行業協会(ANTA)","観光庁","日本添乗サービス協会"],"総合=JATA、国内=ANTA、地域限定=観光庁。"],
+["m06","管理者・試験","国内旅行業務取扱管理者試験を実施する団体は?",["全国旅行業協会(ANTA)","日本旅行業協会(JATA)","観光庁","日本添乗サービス協会"],"総合=JATA、国内=ANTA、地域限定=観光庁。"],
+["m07","管理者・試験","地域限定旅行業務取扱管理者試験を実施するのは?",["観光庁","日本旅行業協会","全国旅行業協会","都道府県"],"平成30年度に新設。観光庁が実施する。"],
+["m08","管理者・試験","総合試験にあって、国内試験にない科目は?",["海外旅行実務","旅行業法","旅行業約款","国内旅行実務"],"国内=業法・約款・国内実務の3科目。総合はこれに海外旅行実務(国際運賃・出入国・観光地理・英語)が加わる。"],
+["m09","管理者・試験","旅行業務取扱管理者試験の受験資格は?",["年齢・学歴・実務経験の制限なし","実務経験2年以上","旅行会社の社員のみ","大学卒業以上"],"誰でも受験できる。最新の要項は毎年確認。"],
+["m10","管理者・試験","地域限定試験の合格者が国内試験を受けるとき、次年度以降に免除されるのは?",["旅行業法","旅行業約款","国内旅行実務","免除はない"],"業法が免除。国内実務・海外実務は、その科目だけ合格点なら次年度に限り免除。"],
+["p01","旅程管理","旅程管理主任者の資格を得る方法は?",["登録研修機関の旅程管理研修を修了し、実務経験を積む","国家試験に合格する","旅行業務取扱管理者試験に合格する","自己申告で登録する"],"試験ではなく研修の修了と実務経験。修了のテストはあるが国家試験ではない。"],
+["p02","旅程管理","旅程管理研修を行える機関は?",["観光庁長官の登録を受けた登録研修機関","都道府県","旅行業協会だけ","大学"],"登録研修機関が実施する。"],
+["p03","旅程管理","国内旅程管理主任者が添乗できるのは?",["国内旅行のみ","国内と海外","海外旅行のみ","手配旅行も含めてすべて"],"国内のみ=国内旅程管理主任者、国内・海外=総合旅程管理主任者。"],
+["p04","旅程管理","海外の企画旅行に添乗できる旅程管理主任者は?",["総合旅程管理主任者","国内旅程管理主任者","どちらでもよい","地域限定旅程管理主任者"],"海外は総合旅程管理主任者。"],
+["p05","旅程管理","旅程管理主任者が同行して旅程を管理する対象の旅行は?",["企画旅行(募集型・受注型)","手配旅行","旅行相談","すべての旅行契約"],"旅程管理は企画旅行の仕組み。手配旅行・旅行相談には旅程管理も旅程保証もない。"],
+["p06","旅程管理","旅行業務取扱管理者と旅程管理主任者の違いは?",["前者は試験による国家資格、後者は研修修了による認定資格","前者は研修、後者は国家試験","どちらも国家試験","どちらも研修修了で取る"],"管理者は営業所の管理・監督、主任者はツアーに同行して旅程を管理する。"],
+["p07","旅程管理","旅程管理主任者について定めた旅行業法の条文は?",["第12条の11","第12条の10","第11条の2","第13条"],"12条の10=企画旅行の円滑な実施のための措置、12条の11=旅程管理業務を行う者。"],
+["y01","約款・契約","募集型企画旅行とは?",["旅行者の募集のため、あらかじめ旅行計画を作って実施する旅行","旅行者の依頼を受けて旅行計画を作る旅行","運送・宿泊の手配だけを引き受ける旅行","旅行の相談に応じる契約"],"『募集のためにあらかじめ』が募集型、『旅行者からの依頼により』が受注型。"],
+["y02","約款・契約","受注型企画旅行とは?",["旅行者からの依頼により旅行計画を作って実施する旅行","パンフレットで参加者を募る旅行","運送・宿泊の手配だけを引き受ける旅行","旅行の相談に応じる契約"],"依頼を受けて計画を作るのが受注型。"],
+["y03","約款・契約","約款でいう『国内旅行』とは?",["本邦内のみの旅行","日本人だけが参加する旅行","日帰りの旅行","本邦内と近隣の外国への旅行"],"国内旅行=本邦内のみ。海外旅行=国内旅行以外。"],
+["y04","約款・契約","募集型企画旅行契約が成立するのは(原則)?",["旅行業者が契約の締結を承諾し、申込金を受理したとき","申込書を提出したとき","旅行開始日","確定書面を交付したとき"],"通信契約や特約がある場合は別の定めがある。原則は承諾+申込金の受理。"],
+["y05","約款・契約","旅行業者の責任による損害を旅行者が請求するとき、旅行業者への通知期限は?",["損害発生の翌日から起算して2年以内","旅行終了日の翌日から30日以内","損害発生の翌日から1年以内","旅行終了日から3年以内"],"損害発生の翌日から起算して2年以内に通知したときに限り賠償する。"],
+["y06","約款・契約","旅行業者の責任で手荷物に生じた損害の賠償限度は(故意・重大な過失を除く)?",["旅行者1名につき15万円","旅行者1名につき10万円","1個につき10万円","旅行代金の全額"],"手荷物の損害賠償は1名15万円まで。特別補償の携行品も1名15万円まで。"],
+["y07","約款・契約","最少催行人員に達せず旅行業者が契約を解除する場合、国内旅行(日帰り以外)の通知の基準日は?",["旅行開始日の前日から起算してさかのぼって13日目","20日目","7日目","23日目"],"国内13日目(日帰りは3日目)/海外23日目(ピーク時33日目)にあたる日より前に通知。"],
+["y08","約款・契約","最少催行人員に達せず旅行業者が契約を解除する場合、海外旅行(ピーク時以外)の通知の基準日は?",["旅行開始日の前日から起算してさかのぼって23日目","13日目","33日目","3日目"],"海外23日目、ピーク時は33日目。国内は13日目(日帰りは3日目)。"],
+["y09","約款・契約","手荷物に損害が生じたとき、旅行業者への通知期限は(国内旅行・海外旅行)?",["国内は損害発生の翌日から14日以内、海外は21日以内","国内も海外も30日以内","国内は7日以内、海外は14日以内","国内も海外も2年以内"],"手荷物は国内14日・海外21日。それ以外の損害は2年以内。賠償限度は1名15万円。"],
+["c11","取消料","海外旅行の取消料表でいう『ピーク時』に含まれない期間は?",["3月20日〜4月7日","12月20日〜1月7日","4月27日〜5月6日","7月20日〜8月31日"],"ピーク時は12/20〜1/7、4/27〜5/6、7/20〜8/31。ピーク時は40日目から取消料10%がかかる。"],
+["c01","取消料","国内の募集型。前日から起算してさかのぼって20日目〜8日目(日帰りは10日目〜8日目)の取消料の上限は?",["旅行代金の20%","旅行代金の10%","旅行代金の30%","旅行代金の40%"],"国内の取消料は20%→30%→40%→50%→100%の順に上がる。"],
+["c02","取消料","国内の募集型。7日目〜2日目に取り消したときの取消料の上限は?",["旅行代金の30%","旅行代金の20%","旅行代金の40%","旅行代金の50%"],"20日目〜8日目20%、7日目〜2日目30%、前日40%、当日50%、開始後・無連絡100%。"],
+["c03","取消料","国内の募集型。旅行開始日の前日に取り消したときの取消料の上限は?",["旅行代金の40%","旅行代金の30%","旅行代金の50%","旅行代金の100%"],"前日40%、当日50%。"],
+["c04","取消料","国内の募集型。旅行開始当日に取り消したときの取消料の上限は?",["旅行代金の50%","旅行代金の40%","旅行代金の100%","旅行代金の30%"],"当日50%。開始後や連絡なしの不参加は100%。"],
+["c05","取消料","国内の募集型。旅行開始後の解除や、無連絡不参加の取消料の上限は?",["旅行代金の100%","旅行代金の50%","旅行代金の70%","旅行代金の80%"],"開始後・無連絡不参加は100%。"],
+["c06","取消料","海外(航空機利用)でピーク時。前日から起算してさかのぼって40日目〜31日目の取消料の上限は?",["旅行代金の10%","旅行代金の20%","旅行代金の30%","かからない"],"ピーク時だけ40日目から10%が始まる。30日目〜3日目は20%。"],
+["c07","取消料","海外(航空機利用)。30日目〜3日目の取消料の上限は?",["旅行代金の20%","旅行代金の10%","旅行代金の50%","旅行代金の30%"],"30日目〜3日目20%、2日目〜開始前50%、開始後・無連絡100%。"],
+["c08","取消料","海外(航空機利用)。前々日(2日目)から旅行開始前までの取消料の上限は?",["旅行代金の50%","旅行代金の20%","旅行代金の30%","旅行代金の100%"],"2日目以降は50%。"],
+["c09","取消料","国内の募集型。旅行代金80,000円のツアーを、旅行開始日の前日に取り消した。取消料の上限は?",["32,000円","24,000円","40,000円","16,000円"],"前日は40%。80,000×40%=32,000円。"],
+["c10","取消料","国内の募集型。旅行代金100,000円のツアーを、旅行開始の5日前に取り消した。取消料の上限は?",["30,000円","20,000円","40,000円","50,000円"],"5日前は『7日目〜2日目』で30%。100,000×30%=30,000円。"],
+["g01","旅程保証","旅程保証が適用される旅行契約は?",["募集型・受注型の企画旅行","手配旅行","旅行相談","すべての旅行契約"],"旅程保証と特別補償は企画旅行だけ。"],
+["g02","旅程保証","変更補償金の支払い期限は?",["旅行終了日の翌日から起算して30日以内","旅行開始前","旅行終了日の翌日から14日以内","旅行終了日の翌日から60日以内"],"旅行終了日の翌日から30日以内に支払う。"],
+["g03","旅程保証","1名・1旅行あたりの変更補償金の限度額は、旅行代金に何%以上の率(旅行業者が定める)を掛けた額?",["15%","5%","10%","20%"],"限度は旅行代金の15%以上で業者が定める率。"],
+["g04","旅程保証","旅程保証で、旅行者1名に支払う変更補償金が1,000円未満のときは?",["支払わない","1,000円を支払う","半額を支払う","旅行代金から差し引く"],"1,000円未満なら支払わない。"],
+["g05","旅程保証","旅行代金150,000円の募集型。ツアー名に記載のない宿泊機関の名称が変更され、旅行開始前に通知された。変更補償金は?",["1,500円","3,000円","3,750円","4,500円"],"宿泊機関の名称の変更は、開始前1.0%・開始後2.0%。150,000×1.0%=1,500円。"],
+["g06","旅程保証","旅行代金200,000円の募集型。契約書面の旅行開始日が変更され、旅行開始前に通知された。変更補償金は?",["3,000円","2,000円","4,000円","5,000円"],"旅行開始日・終了日の変更は、開始前1.5%・開始後3.0%。200,000×1.5%=3,000円。"],
+["g07","旅程保証","旅行代金100,000円の募集型。運送機関がより低い等級に変更され、旅行開始後に通知された。変更補償金は?",["2,000円","1,000円","1,500円","3,000円"],"運送機関の等級の変更は、開始前1.0%・開始後2.0%。100,000×2.0%=2,000円。"],
+["g08","旅程保証","旅行代金80,000円の募集型。ツアー名に記載があった観光地が変更され、旅行開始前に通知された。変更補償金は?",["2,000円","800円","1,200円","4,000円"],"ツアー名に記載があった事項の変更は、開始前2.5%・開始後5.0%。80,000×2.5%=2,000円。"],
+["g09","旅程保証","旅行代金50,000円の募集型。ツアー名に記載のない観光地が変更され、旅行開始前に通知された。変更補償金は?",["支払わない(500円は1,000円未満)","500円","1,000円","750円"],"観光地の変更は開始前1.0%で、50,000×1.0%=500円。1,000円未満なので支払わない。"],
+["g10","旅程保証","変更補償金の支払い対象とならない(免責の)変更は?",["天災地変による日程の変更","宿泊機関のオーバーブッキングによる宿泊機関の変更","旅行業者の都合による観光地の変更","旅行業者の手配ミスによる運送機関の変更"],"天災地変・官公署の命令・運送宿泊機関のサービス提供の中止などは免責。オーバーブックは支払う。"],
+["g11","旅程保証","変更について旅行業者の損害賠償責任が明らかなとき、変更補償金は?",["支払わず、損害賠償として扱う","変更補償金を2倍にして支払う","変更補償金を必ず支払う","どちらも支払わない"],"責任が明らかなときは変更補償金は出さず、損害賠償(約款27条)で対応。"],
+["s01","特別補償","特別補償が適用される旅行契約は?",["募集型・受注型の企画旅行","手配旅行","旅行相談","すべての旅行契約"],"手配旅行・旅行相談には特別補償も旅程保証もない。"],
+["s02","特別補償","特別補償は、旅行業者の責任の有無と関係なく支払われる?",["責任の有無を問わず支払われる","責任がある場合のみ","過失がある場合のみ","重大な過失がある場合のみ"],"急激かつ偶然な外来の事故による損害を、責任の有無にかかわらず補償する。"],
+["s03","特別補償","死亡補償金は、海外旅行でいくら?",["2,500万円","1,500万円","1,000万円","5,000万円"],"海外2,500万円/国内1,500万円。"],
+["s04","特別補償","死亡補償金は、国内旅行でいくら?",["1,500万円","2,500万円","1,000万円","500万円"],"国内1,500万円/海外2,500万円。"],
+["s05","特別補償","入院見舞金。海外旅行で、入院日数7日以上90日未満のとき?",["10万円","4万円","20万円","40万円"],"海外は、7日未満4万/7〜89日10万/90〜179日20万/180日以上40万円。"],
+["s06","特別補償","入院見舞金。国内旅行で、入院日数7日以上90日未満のとき?",["5万円","2万円","10万円","20万円"],"国内は、7日未満2万/7〜89日5万/90〜179日10万/180日以上20万円。"],
+["s07","特別補償","通院見舞金。国内旅行で、通院日数7日以上90日未満のとき?",["2万5千円","1万円","5万円","10万円"],"国内は3〜6日1万/7〜89日2万5千/90日以上5万円。海外は2万/5万/10万円。"],
+["s08","特別補償","携行品損害補償金の限度は?",["旅行者1名につき15万円(1個または1対10万円まで)","旅行者1名につき10万円","旅行代金の全額","1個につき15万円"],"1名15万円まで、1個または1対につき10万円まで。"],
+["s09","特別補償","特別補償の補償金に含まれないものは?",["旅行の取りやめによる取消料","後遺障害補償金","通院見舞金","携行品損害補償金"],"特別補償は死亡・後遺障害・入院見舞金・通院見舞金・携行品損害。"],
+["t01","観光地理(国境・地形)","イグアスの滝は、どの2国の国境にある?",["アルゼンチンとブラジル","ブラジルとウルグアイ","チリとアルゼンチン","ペルーとボリビア"],"南米。アルゼンチンとブラジルの国境にまたがる。"],
+["t02","観光地理(国境・地形)","ビクトリアの滝は、どの2国の国境にある?",["ザンビアとジンバブエ","ケニアとタンザニア","南アフリカとナミビア","エジプトとスーダン"],"アフリカ南部。ザンベジ川にあり、ザンビアとジンバブエの国境。"],
+["t03","観光地理(国境・地形)","ナイアガラの滝は、どの2国の国境にある?",["アメリカとカナダ","アメリカとメキシコ","カナダのみ","アメリカのみ"],"アメリカ(ニューヨーク州)とカナダ(オンタリオ州)の国境。"],
+["t04","観光地理(国境・地形)","バルト三国に含まれない国は?",["フィンランド","エストニア","ラトビア","リトアニア"],"バルト三国はエストニア・ラトビア・リトアニア。フィンランドは北欧。"],
+["t05","観光地理(国境・地形)","ドナウ川沿いにない首都は?",["ワルシャワ","ウィーン","ブダペスト","ブラチスラバ"],"ワルシャワはヴィスワ川沿い。ドナウ川は他の3都市を流れる。"],
+["t06","観光地理(国境・地形)","ホノルルがある島は?",["オアフ島","マウイ島","ハワイ島","カウアイ島"],"ホノルルはハワイ州の州都で、オアフ島にある。"],
+["t07","観光地理(国境・地形)","グレートバリアリーフが沿岸にあるオーストラリアの州は?",["クイーンズランド州","ニューサウスウェールズ州","西オーストラリア州","ビクトリア州"],"北東部のクイーンズランド州沖。ケアンズが玄関口。"],
+["t08","観光地理(国境・地形)","マッターホルンは、どの2国の国境にある?",["スイスとイタリア","スイスとフランス","スイスとドイツ","オーストリアとイタリア"],"アルプスの名峰。スイス側のツェルマットが拠点。"],
+["t09","観光地理(国境・地形)","パナマ運河が結ぶのは?",["大西洋と太平洋","地中海と紅海","大西洋と地中海","太平洋とインド洋"],"パナマ運河=大西洋と太平洋。スエズ運河=地中海と紅海。"],
+["t10","観光地理(国境・地形)","スエズ運河が結ぶのは?",["地中海と紅海","大西洋と太平洋","地中海と黒海","紅海とインド洋"],"スエズ運河(エジプト)=地中海と紅海。"],
+["t11","観光地理(国境・地形)","ジブラルタル海峡が結ぶのは?",["大西洋と地中海","地中海と黒海","地中海と紅海","北海とバルト海"],"スペインとモロッコの間。大西洋と地中海を結ぶ。"],
+["t12","観光地理(国境・地形)","マラッカ海峡が挟むのは?",["マレー半島とスマトラ島","ボルネオ島とスマトラ島","台湾と中国大陸","フィリピンとボルネオ島"],"シンガポールからインド洋側へ抜ける、海上交通の要所。"]
+];
+
+/* ===== 並べる形式 [id, 単元, 問題文, 正しい順, ダミー, 解説] ===== */
+var JR=[
+["s_j1","登録区分","新規登録から事業開始までの流れを、順に並べる。",["登録申請","登録の通知を受ける","営業保証金を供託","供託した旨を届出","事業開始"],["更新登録の申請","基準資産の再計算"],"登録の通知から14日以内に供託し、届け出た後でなければ事業を開始できない(保証社員は分担金の納付)。"],
+["s_j2","取消料","国内の募集型。取消料の上限が低い順(日にちが早い順)に並べる。",["20日目〜8日目 20%","7日目〜2日目 30%","前日 40%","当日 50%","開始後・無連絡 100%"],["旅行代金の払込み"],"20%→30%→40%→50%→100%。日帰りは20日目が10日目になる。"],
+["s_j3","約款・契約","募集型企画旅行の契約の流れを、順に並べる。",["取引条件の説明","申込みと申込金","承諾・申込金受理で契約成立","契約書面の交付","旅行開始"],["変更補償金の支払い"],"契約を結ぶ前に取引条件を説明(法12条の4)、結んだ後に契約書面を交付(法12条の5)。"],
+["s_j4","旅程管理","旅程管理主任者になるまでの流れ(一例)を、順に並べる。",["基礎添乗業務研修","旅程管理研修(国内または総合)","修了のテストに合格","添乗の実務経験を積む"],["旅行業務取扱管理者試験"],"日本添乗サービス協会の例。機関で異なる。国家試験ではなく、登録研修機関の研修+実務経験。"]
+];
+
+/* ===== 分類形式 ===== */
+var GS=[
+{id:"k1",t:"区分の仕分け",groups:["第1種","第2種","第3種","地域限定","代理業"],items:[
+["観光庁長官に登録を申請する",0,"第1種だけ観光庁長官。他は都道府県知事。"],
+["営業保証金の最低額 7,000万円",0,""],["基準資産 3,000万円以上",0,""],["分担金の最低額 1,400万円",0,""],
+["海外の募集型企画旅行を実施できる",0,"旅行業者のうち第1種だけ。"],
+["営業保証金の最低額 1,100万円",1,""],["基準資産 700万円以上",1,""],["分担金の最低額 220万円",1,""],
+["営業保証金の最低額 300万円",2,""],["基準資産 300万円以上",2,""],["分担金の最低額 60万円",2,""],
+["営業保証金の最低額 15万円",3,""],["基準資産 100万円以上",3,""],["分担金の最低額 3万円",3,""],
+["基準資産も営業保証金も不要",4,"所属する旅行業者が責任を負う。"],
+["所属する旅行業者1社を代理して業務を行う",4,""]]},
+{id:"k2",t:"契約の種類",groups:["募集型","受注型","企画旅行(両方)","手配旅行"],items:[
+["旅行者の募集のため、あらかじめ旅行計画を作る",0,""],["パンフレットで参加者を募って実施する",0,""],
+["旅行者からの依頼で旅行計画を作る",1,""],["旅行者の希望を聞いて見積りを出し、計画を組む",1,""],
+["旅程保証の対象になる",2,"募集型・受注型の企画旅行だけ。"],["特別補償の対象になる",2,"募集型・受注型の企画旅行だけ。"],["旅程管理を引き受ける",2,""],
+["運送・宿泊などの手配だけを引き受ける",3,"企画旅行ではない。"],["旅程保証も特別補償もない",3,"手配旅行は依頼された手配を引き受ける契約。"]]},
+{id:"k3",t:"観光地理(アジア)",groups:["中国","タイ","カンボジア","インドネシア","インド","ベトナム"],items:[
+["万里の長城",0,""],["兵馬俑(秦始皇帝陵)",0,""],["故宮(紫禁城)",0,"北京にある。"],
+["アユタヤ遺跡",1,"古都アユタヤ。バンコクから日帰りできる。"],["スコータイ遺跡",1,"タイ最初の王朝の都。"],
+["アンコール・ワット",2,"シェムリアップ近郊。"],["バイヨン寺院(アンコール・トム)",2,"四面仏塔で知られる。"],
+["ボロブドゥール寺院遺跡群",3,"ジャワ島の仏教遺跡。"],["プランバナン寺院群",3,"ジャワ島のヒンドゥー教寺院群。"],
+["タージ・マハル",4,"アグラにある白大理石の霊廟。"],["アジャンター石窟群",4,""],["ファテープル・シークリー",4,""],
+["ハロン湾",5,"北部の海に奇岩が浮かぶ景勝地。"],["ホイアン旧市街",5,"中部の古い港町。"],["フエの歴史的建造物群",5,"阮朝の王宮があった古都。"]]},
+{id:"k4",t:"観光地理(欧州)",groups:["フランス","イタリア","スペイン","ドイツ","ギリシャ","イギリス"],items:[
+["モン・サン・ミッシェル",0,"ノルマンディー地方の海上の修道院。"],["ヴェルサイユ宮殿",0,"パリ近郊。"],["シャルトル大聖堂",0,""],
+["コロッセオ",1,"ローマにある円形闘技場。"],["ピサの斜塔",1,"トスカーナ地方。"],["ポンペイ遺跡",1,"ヴェスヴィオ火山の噴火で埋まった古代都市。"],
+["サグラダ・ファミリア",2,"バルセロナ。ガウディの作品。"],["アルハンブラ宮殿",2,"グラナダにあるイスラム建築。"],["トレド旧市街",2,""],
+["ケルン大聖堂",3,"ライン川沿いのゴシック建築。"],["ノイシュヴァンシュタイン城",3,"バイエルン州の城。"],["ヴァルトブルク城",3,""],
+["パルテノン神殿",4,"アテネのアクロポリスにある。"],["デルフィの古代遺跡",4,""],["メテオラ",4,"岩山の上に建つ修道院群。"],
+["ストーンヘンジ",5,"イングランド南部の巨石遺跡。"],["ロンドン塔",5,""],["バース市街",5,"古代ローマの浴場跡で知られる。"]]},
+{id:"k5",t:"観光地理(その他の地域)",groups:["アメリカ","カナダ","ペルー","メキシコ","オーストラリア","エジプト"],items:[
+["グランド・キャニオン",0,"アリゾナ州。"],["ヨセミテ国立公園",0,"カリフォルニア州。"],["自由の女神像",0,"ニューヨークのリバティ島。"],
+["バンフ国立公園",1,"カナディアン・ロッキーの中心。"],["ケベック旧市街",1,"フランス語圏の城塞都市。"],
+["マチュピチュ",2,"インカ帝国の空中都市。"],["ナスカの地上絵",2,""],["クスコ市街",2,"インカ帝国の首都だった。"],
+["チチェン・イツァ",3,"ユカタン半島のマヤ遺跡。"],["テオティワカン",3,"太陽のピラミッドで知られる。"],["パレンケ",3,""],
+["ウルル(エアーズロック)",4,"北部準州にある巨岩。"],["グレートバリアリーフ",4,""],["シドニー・オペラハウス",4,""],
+["ギザのピラミッド",5,"カイロ近郊。"],["ルクソール神殿",5,"古代都市テーベの遺跡。"],["アブ・シンベル神殿",5,"ナイル川上流のラムセス2世の神殿。"]]}
+];
+
+/* ===== 問題リストの組み立て ===== */
+var ALL=[];
+QR.forEach(function(r){ALL.push({id:r[0],t:r[1],kind:"choose",q:r[2],o:r[3],e:r[4]});});
+JR.forEach(function(r){ALL.push({id:r[0],t:r[1],kind:"build",q:r[2],seq:r[3],x:r[4],e:r[5]});});
+GS.forEach(function(g){g.items.forEach(function(it,i){ALL.push({id:g.id+"_"+i,t:g.t,kind:"class",g:g,w:it[0],a:it[1],ex:it[2]});});});
+var UNITS=[];ALL.forEach(function(x){if(UNITS.indexOf(x.t)<0)UNITS.push(x.t);});
+var BYID={};ALL.forEach(function(x){BYID[x.id]=x;});
+
+/* ===== 記録 ===== */
+function fresh(){return {turn:0,rec:{},hist:[],range:"all",mode:"choose",dg:{},force:null,last:null};}
+var S=fresh();
+function load(){try{var s=localStorage.getItem(KEY);if(s){var o=JSON.parse(s);if(o&&o.rec){S=Object.assign(fresh(),o);}}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function today(){return new Date(Date.now()+9*3600000).toISOString().slice(0,10);}
+
+/* ===== 出題 ===== */
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function seeded(arr,seed){var a=arr.slice(),h=seed||1;for(var i=a.length-1;i>0;i--){h=(Math.imul(h,1664525)+1013904223)>>>0;var j=h%(i+1);var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pool(){
+  return ALL.filter(function(x){return x.kind===S.mode&&(S.range==="all"||x.t===S.range);});
+}
+function pick(){
+  if(S.force&&S.force.ids.length){var id=S.force.ids[0];if(BYID[id]){return BYID[id];}S.force=null;}
+  var list=pool();
+  if(!list.length){return null;}
+  if(list.length>1){list=list.filter(function(x){return x.id!==S.last;});}
+  var T=S.turn;
+  var wrong=list.filter(function(x){var r=S.rec[x.id];return r&&r.box===0&&r.n>0&&r.due<=T;});
+  if(wrong.length){return wrong[0];}
+  var unseen=list.filter(function(x){return !S.rec[x.id]||!S.rec[x.id].n;});
+  if(unseen.length){return S.mode==="class"?unseen[Math.floor(Math.random()*unseen.length)]:unseen[0];}
+  var due=list.filter(function(x){return S.rec[x.id].due<=T;}).sort(function(a,b){return S.rec[a.id].box-S.rec[b.id].box;});
+  if(due.length){return due[0];}
+  return list.sort(function(a,b){return S.rec[a.id].due-S.rec[b.id].due;})[0];
+}
+
+/* ===== 画面 ===== */
+var cur=null, sel=null, line=[], hidden=false, hint1=false, noteTxt="";
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+function renderHead(){
+  var d=today(),n=0,ok=0;
+  S.hist.forEach(function(h){if(h.d===d){n++;if(h.ok)ok++;}});
+  $("stat").textContent="今日 "+n+"問中 "+ok+"正解・累計 "+S.turn+"問";
+}
+function renderSwitch(){
+  var M=[["choose","選ぶ"],["build","並べる"],["class","仕分け"]];
+  $("modes").innerHTML=M.map(function(m){return '<button data-m="'+m[0]+'" class="'+(S.mode===m[0]?"on":"")+'">'+m[1]+'</button>';}).join("");
+  var opts='<option value="all">すべての範囲</option>'+UNITS.map(function(u){
+    var has=ALL.some(function(x){return x.t===u&&x.kind===S.mode;});
+    return has?'<option value="'+esc(u)+'"'+(S.range===u?" selected":"")+'>'+esc(u)+'</option>':"";}).join("");
+  $("range").innerHTML=opts;
+  if(S.range!=="all"&&!ALL.some(function(x){return x.t===S.range&&x.kind===S.mode;})){S.range="all";}
+  $("range").value=S.range;
+}
+function nextQ(){
+  cur=pick();sel=null;line=[];hidden=false;hint1=false;
+  if(cur){cur.order=null;prepBuild();}
+  renderCard();
+  window.scrollTo(0,0);
+}
+function confHTML(canAnswer){
+  return '<div class="conf"><button class="c3" data-c="3"'+(canAnswer?"":" disabled")+'>自信あり</button><button class="c2" data-c="2"'+(canAnswer?"":" disabled")+'>たぶん</button><button class="c1" data-c="1">全然わからない</button></div>';
+}
+function renderCard(){
+  var el=$("card");
+  if(!cur){el.innerHTML='<div class="q">この範囲には、この形式の問題がありません。</div>';return;}
+  var h='<div class="unit">'+esc(cur.t)+'</div>';
+  if(noteTxt){h+='<div class="note">'+esc(noteTxt)+'</div>';}
+  if(cur.kind==="choose"){
+    h+='<p class="q">'+esc(cur.q)+'</p><div class="opts">';
+    if(!cur.order){cur.order=shuffle(cur.o.map(function(_,i){return i;}));}
+    cur.order.forEach(function(i){h+='<button class="opt'+(sel===i?" sel":"")+'" data-i="'+i+'">'+esc(cur.o[i])+'</button>';});
+    h+='</div>'+confHTML(sel!==null);
+  }else if(cur.kind==="class"){
+    h+='<div class="word">'+esc(cur.w)+'</div><div class="opts grid2">';
+    cur.g.groups.forEach(function(g,i){h+='<button class="opt'+(sel===i?" sel":"")+'" data-i="'+i+'">'+esc(g)+'</button>';});
+    h+='</div>'+confHTML(sel!==null);
+  }else{
+    h+='<p class="q">'+esc(cur.q)+'</p>';
+    h+='<div class="line">'+(line.length?line.map(function(p,k){return '<span class="chip in">'+(k+1)+'. '+esc(cur.parts[p])+'</span>';}).join(""):'<span class="hint">部品を押して並べる</span>')+'</div>';
+    if(!cur.parts){}
+    h+='<div class="pool">'+cur.partOrder.filter(function(p){return line.indexOf(p)<0&&!(hidden&&p>=cur.seq.length);}).map(function(p){return '<button class="chip" data-p="'+p+'">'+esc(cur.parts[p])+'</button>';}).join("")+'</div>';
+    h+='<div class="ctl"><button data-a="undo">1つ戻す</button><button data-a="clear">全消し</button><button data-a="h1">ヒント1</button><button data-a="h2">ヒント2</button></div>';
+    h+=(hint1?'<div class="hint">正しい並びは '+cur.seq.length+' 個です。</div>':"");
+    h+=confHTML(line.length>0);
+  }
+  el.innerHTML=h;
+}
+function prepBuild(){
+  if(cur&&cur.kind==="build"&&!cur.parts){
+    cur.parts=cur.seq.concat(cur.x);
+    cur.partOrder=seeded(cur.parts.map(function(_,i){return i;}),hash(cur.id));
+  }
+}
+function grade(c){
+  var ok=false,ans="",pickedTxt="";
+  if(cur.kind==="choose"){
+    ok=(sel===0);ans=cur.o[0];pickedTxt=sel===null?"(未選択)":cur.o[sel];
+  }else if(cur.kind==="class"){
+    ok=(sel===cur.a);ans=cur.g.groups[cur.a];pickedTxt=sel===null?"(未選択)":cur.g.groups[sel];
+  }else{
+    ok=(line.length===cur.seq.length&&line.every(function(p,k){return p===k;}));
+    ans=cur.seq.map(function(s,k){return (k+1)+". "+s;}).join(" → ");
+    pickedTxt=line.map(function(p){return cur.parts[p];}).join(" → ")||"(未入力)";
+  }
+  var r=S.rec[cur.id]||{box:0,due:0,n:0,ok:0};
+  var box=r.box;
+  if(!ok){box=0;}
+  else if(c===3){box=Math.min(4,box+2);}
+  else if(c===2){box=Math.min(4,box+1);}
+  S.turn++;
+  r.n++;if(ok)r.ok++;
+  r.box=box;
+  r.due=S.turn+((ok&&c!==1)?GAP[box]:2);
+  S.rec[cur.id]=r;
+  S.hist.push({d:today(),id:cur.id,ok:ok,c:c});
+  if(S.hist.length>3000){S.hist=S.hist.slice(-3000);}
+  var ex=cur.kind==="class"?("「"+cur.w+"」は"+ans+"。"+(cur.ex||"")):cur.e;
+  var cl={3:"自信あり",2:"たぶん",1:"全然わからない"}[c];
+  $("fb").className="fb "+(ok?"ok":"ng");
+  $("fb").innerHTML='<b class="r">'+(ok?"正解":"不正解")+'</b>(自信:'+cl+')'+(ok?"":'　選んだ:'+esc(pickedTxt))+'<br><span class="ans">答え:'+esc(ans)+'</span><br><span class="ex">'+esc(ex)+'</span>';
+  /* 段階を下げる */
+  noteTxt="";
+  if(S.force&&S.force.ids.length&&S.force.ids[0]===cur.id){
+    S.force.ids.shift();
+    if(S.force.ids.length){noteTxt="間違いが続いたので、選ぶ形式で確認("+S.force.unit+")";}
+    else{S.force=null;}
+  }else if(cur.kind==="build"&&!ok){
+    S.dg[cur.t]=(S.dg[cur.t]||0)+1;
+    if(S.dg[cur.t]>=3){
+      var qs=ALL.filter(function(x){return x.kind==="choose"&&x.t===cur.t;});
+      qs=shuffle(qs).slice(0,2).map(function(x){return x.id;});
+      if(qs.length){S.force={unit:cur.t,ids:qs};noteTxt="間違いが続いたので、選ぶ形式で確認("+cur.t+")";}
+      S.dg[cur.t]=0;
+    }
+  }
+  S.last=cur.id;
+  save();renderHead();
+  nextQ();
+}
+
+/* ===== まとめ・バックアップ ===== */
+function summary(){
+  var d=today(),n=0,ok=0;
+  S.hist.forEach(function(h){if(h.d===d){n++;if(h.ok)ok++;}});
+  var rec=S.hist.slice(-60),cnt={};
+  rec.forEach(function(h){if(!h.ok||h.c===1){var x=BYID[h.id];if(x){cnt[x.t]=(cnt[x.t]||0)+1;}}});
+  var weak=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];}).slice(0,3);
+  var miss=[],seen={};
+  for(var i=S.hist.length-1;i>=0&&miss.length<3;i--){var h=S.hist[i];if(!h.ok&&!seen[h.id]&&BYID[h.id]){seen[h.id]=1;var x=BYID[h.id];miss.push(x.kind==="class"?x.w:x.q);}}
+  return "【旅行業務取扱管理者ドリルのまとめ】\n今日:"+n+"問中"+ok+"正解/累計:"+S.turn+"問\n苦手な単元(最近60問):"+(weak.length?weak.map(function(u){return u+"("+cnt[u]+")";}).join("、"):"まだなし")+"\n最近間違えた問題:\n"+(miss.length?miss.map(function(m){return "・"+m;}).join("\n"):"・まだなし");
+}
+var boxMode="";
+function showBox(txt,mode,ph){var b=$("box");b.style.display="block";b.value=txt;b.placeholder=ph||"";$("boxbtns").style.display="flex";boxMode=mode;
+  $("bBoxRestore").style.display=(mode==="restore")?"inline-block":"none";
+  $("bBoxCopy").style.display=(mode==="restore")?"none":"inline-block";}
+function copyText(t){
+  try{navigator.clipboard.writeText(t).then(function(){flash("コピーしました");},function(){selectBox();});}catch(e){selectBox();}
+}
+function selectBox(){var b=$("box");b.style.display="block";b.focus();b.select();flash("枠の文字を選択しました。コピーしてください");}
+function flash(m){var f=$("fb");f.className="fb";f.innerHTML='<span class="ex">'+esc(m)+'</span>';}
+
+/* ===== 操作 ===== */
+$("modes").addEventListener("click",function(e){var m=e.target.getAttribute("data-m");if(!m)return;S.mode=m;S.force=null;noteTxt="";renderSwitch();save();nextQ();});
+$("range").addEventListener("change",function(e){S.range=e.target.value;S.force=null;noteTxt="";save();nextQ();});
+$("card").addEventListener("click",function(e){
+  var t=e.target;
+  var c=t.getAttribute("data-c");
+  if(c){grade(parseInt(c,10));return;}
+  if(!cur)return;
+  if(cur.kind==="build"){
+    var p=t.getAttribute("data-p"),a=t.getAttribute("data-a");
+    if(p!==null){line.push(parseInt(p,10));renderCard();}
+    else if(a==="undo"){line.pop();renderCard();}
+    else if(a==="clear"){line=[];renderCard();}
+    else if(a==="h1"){hint1=true;renderCard();}
+    else if(a==="h2"){hidden=true;renderCard();}
+  }else{
+    var i=t.getAttribute("data-i");
+    if(i!==null){sel=parseInt(i,10);renderCard();}
+  }
+});
+$("bSum").addEventListener("click",function(){showBox(summary(),"sum");});
+$("bCopy").addEventListener("click",function(){var t=summary();showBox(t,"sum");copyText(t);});
+$("bBak").addEventListener("click",function(){var t=JSON.stringify(S);showBox(t,"bak");copyText(t);});
+$("bRes").addEventListener("click",function(){showBox("","restore","バックアップの文字をここに貼り付けて「この内容で戻す」を押す");});
+$("bBoxCopy").addEventListener("click",function(){copyText($("box").value);});
+$("bBoxRestore").addEventListener("click",function(){
+  try{var o=JSON.parse($("box").value);if(!o||!o.rec){throw 0;}S=Object.assign(fresh(),o);save();renderHead();renderSwitch();nextQ();flash("記録を戻しました");}
+  catch(e){flash("読み込めませんでした。バックアップの文字を全部貼ったか確認してください");}
+});
+var clrArm=false;
+$("bClr").addEventListener("click",function(){
+  if(!clrArm){clrArm=true;$("bClr").textContent="もう一度押すと消えます";setTimeout(function(){clrArm=false;$("bClr").textContent="記録を消す";},4000);return;}
+  clrArm=false;$("bClr").textContent="記録を消す";S=fresh();save();renderHead();renderSwitch();nextQ();flash("記録を消しました");
+});
+
+load();renderHead();renderSwitch();
+nextQ();
+</script>
+</body>
+</html>
